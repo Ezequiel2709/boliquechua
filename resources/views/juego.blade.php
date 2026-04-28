@@ -2,261 +2,965 @@
 <html lang="es">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Aprende Quechua - {{ $categoria->nombre }}</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>{{ $categoria->nombre }} - BOLIQUECHUA</title>
+    <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
     <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
+        :root {
+            --pri: #E8450A;
+            --pri-dk: #9B2D06;
+            --pri-lt: #FF6B35;
+            --gold: #F5A623;
+            --gold-lt: #FFD166;
+            --teal: #00C9A7;
+            --bg: #0D0704;
+            --bg-dk: #080402;
+            --card: #1E0E06;
+            --card-dk: #170B04;
+            --text: #F0DCC0;
+            --muted: #A07050;
+            --border: rgba(232,100,10,0.15);
+            --glow: rgba(232,69,10,0.5);
         }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
         body {
-            font-family: 'Arial', sans-serif;
-            background: linear-gradient(135deg, #1e3c72, #2a5298);
+            font-family: 'Nunito', sans-serif;
+            background: var(--bg);
             min-height: 100vh;
-            padding: 40px 20px;
         }
-        .container {
-            max-width: 800px;
-            margin: 0 auto;
+
+        /* Partículas */
+        .game-particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
         }
-        .header {
-            text-align: center;
-            color: white;
-            margin-bottom: 30px;
+        .gp {
+            position: absolute;
+            width: 3px;
+            height: 3px;
+            background: var(--pri);
+            border-radius: 50%;
+            opacity: 0;
+            animation: floatParticle 5s linear infinite;
+            box-shadow: 0 0 4px var(--pri);
         }
-        .header h1 {
-            font-size: 2.5em;
+        @keyframes floatParticle {
+            0% { opacity: 0; transform: translateY(0) scale(1); }
+            10% { opacity: 0.8; }
+            90% { opacity: 0.5; }
+            100% { opacity: 0; transform: translateY(-100vh) scale(0.2); }
         }
-        .header .icono {
-            font-size: 3em;
-        }
-        .volver {
-            display: inline-block;
-            background: rgba(255,255,255,0.2);
-            color: white;
-            padding: 10px 20px;
-            border-radius: 30px;
-            text-decoration: none;
-            margin-bottom: 20px;
-            transition: 0.3s;
-        }
-        .volver:hover {
-            background: rgba(255,255,255,0.4);
-        }
-        .tarjeta {
-            background: white;
-            border-radius: 30px;
-            padding: 40px;
-            text-align: center;
-            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
-        }
-        .pregunta {
-            font-size: 2.5em;
-            color: #1e3c72;
-            margin-bottom: 30px;
-        }
-        .opciones {
+
+        .app-wrapper {
+            position: relative;
+            z-index: 1;
+            min-height: 100vh;
             display: flex;
             flex-direction: column;
-            gap: 15px;
-            margin: 30px 0;
         }
-        .opcion {
-            background: #f0f0f0;
-            padding: 15px;
-            border-radius: 15px;
-            cursor: pointer;
-            transition: 0.3s;
-            font-size: 1.1em;
-            border: 2px solid transparent;
+
+        /* Header */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px 20px;
+            background: linear-gradient(180deg, var(--bg-dk), transparent);
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
         }
-        .opcion:hover {
-            background: #e0e0e0;
-            transform: scale(1.02);
+
+        .back-btn {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 40px;
+            padding: 8px 18px;
+            color: var(--text);
+            text-decoration: none;
+            font-weight: 600;
+            transition: 0.2s;
         }
-        .correcta {
-            background: #4caf50 !important;
-            color: white;
-            border-color: #388e3c;
-        }
-        .incorrecta {
-            background: #f44336 !important;
-            color: white;
-            border-color: #d32f2f;
-        }
-        .siguiente {
-            background: #ff9800;
-            color: white;
-            border: none;
-            padding: 15px 30px;
-            border-radius: 30px;
-            font-size: 1.2em;
-            cursor: pointer;
-            transition: 0.3s;
-            margin-top: 20px;
-        }
-        .siguiente:hover {
-            background: #f57c00;
-            transform: scale(1.05);
-        }
-        .puntuacion {
+        .back-btn:hover { background: var(--pri); color: white; }
+
+        .category-info {
             text-align: center;
+        }
+        .category-icon { font-size: 2em; filter: drop-shadow(0 0 6px var(--pri)); }
+        .category-name { font-family: 'Rajdhani', sans-serif; color: var(--text); letter-spacing: 2px; }
+
+        .stats-mini {
+            display: flex;
+            gap: 15px;
+            background: var(--card);
+            padding: 6px 18px;
+            border-radius: 40px;
+            border: 1px solid var(--border);
+        }
+        .stat-mini { color: var(--text); font-weight: 600; }
+
+        /* Selector de modo */
+        .mode-selector {
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            padding: 12px 20px;
+            flex-wrap: wrap;
+            background: rgba(0,0,0,0.3);
+        }
+        .mode-btn {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 40px;
+            padding: 6px 16px;
+            color: var(--muted);
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .mode-btn.active {
+            background: var(--pri);
             color: white;
-            font-size: 1.2em;
-            margin-top: 20px;
+            border-color: var(--pri);
         }
-        .mensaje {
-            font-size: 1.2em;
-            margin-top: 15px;
-            padding: 10px;
+
+        /* Progreso */
+        .progress-section {
+            padding: 12px 20px;
+        }
+        .progress-label {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.7em;
+            color: var(--muted);
+            margin-bottom: 6px;
+        }
+        .progress-track {
+            background: rgba(255,255,255,0.1);
             border-radius: 10px;
+            height: 6px;
         }
-        .feedback-correcto {
-            background: #d4edda;
-            color: #155724;
+        .progress-fill {
+            width: 0%;
+            height: 100%;
+            background: linear-gradient(90deg, var(--pri), var(--gold));
+            border-radius: 10px;
+            transition: width 0.3s;
         }
-        .feedback-incorrecto {
-            background: #f8d7da;
-            color: #721c24;
+
+        /* Game container */
+        .game-container {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        .game-card {
+            background: var(--card);
+            border-radius: 32px;
+            padding: 30px 25px;
+            width: 100%;
+            max-width: 550px;
+            border: 1px solid var(--border);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+        }
+
+        /* ===== Audio (Web Speech API) ===== */
+        .audio-banner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            padding: 10px 14px;
+            border-radius: 20px;
+            background: linear-gradient(180deg, rgba(232,69,10,0.12), rgba(0,0,0,0.15));
+            border: 1px solid rgba(232,100,10,0.18);
+            color: var(--text);
+            margin-bottom: 14px;
+        }
+        .audio-banner .ab-left {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+            min-width: 0;
+        }
+        .ab-title {
+            font-family: 'Rajdhani', sans-serif;
+            letter-spacing: 2px;
+            font-weight: 700;
+            color: var(--gold-lt);
+            font-size: 0.95em;
+        }
+        .ab-sub {
+            color: var(--muted);
+            font-size: 0.78em;
+            font-weight: 700;
+            letter-spacing: 1px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+        .ab-actions { display: flex; gap: 8px; flex-shrink: 0; }
+        .audio-btn {
+            background: rgba(8,4,2,0.55);
+            border: 1px solid var(--border);
+            border-radius: 40px;
+            padding: 8px 12px;
+            color: var(--text);
+            cursor: pointer;
+            font-weight: 800;
+            letter-spacing: 1px;
+            transition: 0.15s;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .audio-btn:hover { background: rgba(232,69,10,0.18); border-color: rgba(232,69,10,0.35); box-shadow: 0 0 14px rgba(232,69,10,0.18); }
+        .audio-btn:disabled { opacity: 0.45; cursor: not-allowed; box-shadow: none; }
+        .audio-btn.small { padding: 6px 10px; font-size: 0.88em; }
+        .audio-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            justify-content: center;
+            margin: 10px auto 0;
+            padding: 8px 12px;
+            border-radius: 60px;
+            border: 1px solid rgba(232,100,10,0.18);
+            background: rgba(0,0,0,0.18);
+            color: var(--muted);
+            font-weight: 800;
+            letter-spacing: 1px;
+            max-width: 100%;
+        }
+        .speakable {
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            justify-content: center;
+        }
+        .speakable:hover { filter: drop-shadow(0 0 10px rgba(232,69,10,0.22)); }
+
+        /* Opción múltiple */
+        .question-word {
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 2.5em;
+            text-align: center;
+            color: var(--gold);
+            background: var(--bg-dk);
+            padding: 25px;
+            border-radius: 24px;
+            margin-bottom: 25px;
+        }
+        .question-word .q-word {
+            color: var(--gold-lt);
+            text-shadow: 0 0 18px rgba(245,166,35,0.15);
+        }
+        .options-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        .option-btn {
+            background: var(--bg-dk);
+            border: 1px solid var(--border);
+            border-radius: 60px;
+            padding: 12px 20px;
+            text-align: center;
+            cursor: pointer;
+            transition: 0.1s;
+            color: var(--text);
+            font-weight: 600;
+        }
+        .option-btn.correct { background: #2E7D32; border-color: #4CAF50; }
+        .option-btn.incorrect { background: #C62828; border-color: #EF5350; }
+
+        /* Flashcard */
+        .flashcard {
+            background: linear-gradient(135deg, var(--pri-dk), var(--card-dk));
+            border-radius: 28px;
+            padding: 50px 20px;
+            text-align: center;
+            cursor: pointer;
+        }
+        .flashcard-question { font-size: 2em; color: var(--text); }
+        .flashcard-answer { font-size: 1.3em; color: var(--gold); margin-top: 20px; display: none; }
+        .flashcard-input {
+            width: 100%;
+            padding: 12px;
+            margin-top: 20px;
+            background: var(--bg-dk);
+            border: 1px solid var(--border);
+            border-radius: 60px;
+            color: var(--text);
+        }
+
+        /* Relacionar */
+        .match-container {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+        .match-col {
+            flex: 1;
+            background: var(--bg-dk);
+            border-radius: 20px;
+            padding: 15px;
+        }
+        .match-col h4 { text-align: center; color: var(--muted); margin-bottom: 15px; }
+        .match-item {
+            background: var(--card);
+            padding: 10px;
+            margin: 8px 0;
+            border-radius: 12px;
+            text-align: center;
+            cursor: pointer;
+            border: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+        .match-item .mi-text { flex: 1; text-align: center; font-weight: 800; color: var(--text); }
+        .match-item .mi-audio {
+            border-radius: 40px;
+            padding: 6px 10px;
+            border: 1px solid rgba(232,100,10,0.18);
+            background: rgba(8,4,2,0.45);
+            color: var(--muted);
+            font-weight: 900;
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+        .match-item .mi-audio:hover { color: var(--text); border-color: rgba(232,69,10,0.35); background: rgba(232,69,10,0.12); }
+        .match-item.selected { border-color: var(--pri); background: rgba(232,69,10,0.2); }
+        .match-item.matched { opacity: 0.5; text-decoration: line-through; cursor: default; }
+
+        /* Escribir */
+        .escribir-input {
+            width: 100%;
+            padding: 14px;
+            background: var(--bg-dk);
+            border: 1px solid var(--border);
+            border-radius: 60px;
+            color: var(--text);
+            margin: 20px 0;
+        }
+        .check-btn {
+            background: var(--pri);
+            border: none;
+            border-radius: 60px;
+            padding: 10px 25px;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .feedback {
+            margin: 15px 0;
+            padding: 10px;
+            border-radius: 30px;
+            text-align: center;
+        }
+        .feedback-correct { background: rgba(46,125,50,0.3); color: #81C784; }
+        .feedback-incorrect { background: rgba(198,40,40,0.3); color: #EF9A9A; }
+        .next-btn {
+            background: var(--gold);
+            border: none;
+            border-radius: 60px;
+            padding: 10px 25px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 15px;
+        }
+
+        .bottom-nav {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            padding: 15px;
+            background: var(--card-dk);
+            border-top: 1px solid var(--border);
+        }
+        .bottom-nav button {
+            background: none;
+            border: none;
+            color: var(--muted);
+            font-weight: 600;
+            cursor: pointer;
+        }
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.8);
+            backdrop-filter: blur(5px);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+        .modal-sheet {
+            background: var(--card);
+            border-radius: 32px;
+            padding: 30px;
+            text-align: center;
+            width: 90%;
+            max-width: 320px;
+        }
+        .modal-sheet button {
+            background: var(--pri);
+            border: none;
+            border-radius: 40px;
+            padding: 10px 20px;
+            margin: 10px;
+            color: white;
+            cursor: pointer;
+        }
+        @media (max-width: 600px) {
+            .game-card { padding: 20px; }
+            .question-word { font-size: 1.8em; padding: 15px; }
+            .audio-banner { border-radius: 18px; }
         }
     </style>
 </head>
 <body>
-    <div class="container">
-        <a href="{{ url('/') }}" class="volver">← Volver a categorías</a>
-        
-        <div class="header">
-            <div class="icono">{{ $categoria->icono }}</div>
-            <h1>{{ $categoria->nombre }}</h1>
-            <p>Aprende estas palabras en quechua</p>
+
+<div class="game-particles" id="particles"></div>
+
+<div class="app-wrapper">
+    <div class="header">
+        <a href="{{ url('/categorias') }}" class="back-btn">← Volver</a>
+        <div class="category-info">
+            <div class="category-icon">{{ $categoria->icono }}</div>
+            <div class="category-name">{{ $categoria->nombre }}</div>
         </div>
-        
-        @if(count($palabras) > 0)
-            <div id="game-container">
-                <!-- El juego se carga con JavaScript -->
-            </div>
-            <div class="puntuacion" id="puntuacion">⭐ Puntuación: 0</div>
-        @else
-            <div class="tarjeta">
-                <p>No hay palabras en esta categoría todavía.</p>
-                <a href="{{ url('/') }}" class="volver">Volver</a>
-            </div>
-        @endif
+        <div class="stats-mini">
+            <div class="stat-mini">❤️ <span id="vidasDisplay">5</span></div>
+            <div class="stat-mini">⭐ <span id="puntosDisplay">0</span></div>
+        </div>
     </div>
-    
-    @if(count($palabras) > 0)
-    <script>
-        const palabras = @json($palabras);
-        let indiceActual = 0;
-        let puntuacion = 0;
-        let opciones = [];
-        let respuestaSeleccionada = false;
-        
-        function generarOpciones(palabraCorrecta, todasLasPalabras, indiceActual) {
-            let opcionesLista = [palabraCorrecta];
-            let otras = todasLasPalabras.filter((p, idx) => idx !== indiceActual);
-            otras.sort(() => Math.random() - 0.5);
-            for(let i = 0; i < Math.min(3, otras.length); i++) {
-                opcionesLista.push(otras[i].palabra_espanol);
-            }
-            for(let i = opcionesLista.length - 1; i > 0; i--) {
-                const j = Math.floor(Math.random() * (i + 1));
-                [opcionesLista[i], opcionesLista[j]] = [opcionesLista[j], opcionesLista[i]];
-            }
-            return opcionesLista;
+
+    <div class="mode-selector">
+        <button class="mode-btn active" data-mode="multiple">📖 Opción múltiple</button>
+        <button class="mode-btn" data-mode="flashcards">🃏 Flashcards</button>
+        <button class="mode-btn" data-mode="match">🔗 Relacionar</button>
+        <button class="mode-btn" data-mode="escribir">✍️ ¿Cómo se dice?</button>
+    </div>
+
+    <div class="progress-section">
+        <div class="progress-label"><span>Progreso</span><span id="progresoText">0/0</span></div>
+        <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+    </div>
+
+    <div class="game-container" id="gameContainer">
+        <div class="game-card" id="gameContent">Cargando...</div>
+    </div>
+
+    <div class="bottom-nav">
+        <button onclick="location.reload()">🔄 Reiniciar</button>
+        <button onclick="window.location.href='{{ url('/categorias') }}'">🏠 Inicio</button>
+    </div>
+</div>
+
+<div class="modal-overlay" id="resultModal">
+    <div class="modal-sheet">
+        <h2>🏁 Juego completado</h2>
+        <p id="modalMessage"></p>
+        <button onclick="cerrarModalYReiniciar()">🔄 Jugar de nuevo</button>
+        <button onclick="window.location.href='{{ url('/categorias') }}'">🏠 Ir a inicio</button>
+    </div>
+</div>
+
+<script>
+    // Datos desde PHP
+    const palabras = @json($palabras);
+    let currentIndex = 0;
+    let puntos = 0;
+    let vidas = 5;
+    let currentMode = 'multiple';
+    let waitingResponse = false;
+    let matchSelected = null;
+    let matchPairs = [];
+    let matchMatched = 0;
+
+    // ===================== AUDIO (Web Speech API) =====================
+    const AUDIO = {
+        supported: typeof window !== 'undefined' && 'speechSynthesis' in window && typeof window.SpeechSynthesisUtterance !== 'undefined',
+        voicesReady: false,
+        selectedVoice: null,
+        last: { text: '', lang: 'es-PE', rate: 0.95, pitch: 1.05 }
+    };
+
+    function escapeHtml(str) {
+        return String(str)
+            .replaceAll('&', '&amp;')
+            .replaceAll('<', '&lt;')
+            .replaceAll('>', '&gt;')
+            .replaceAll('"', '&quot;')
+            .replaceAll("'", '&#039;');
+    }
+
+    function getVoicesSafe() {
+        if (!AUDIO.supported) return [];
+        try { return window.speechSynthesis.getVoices() || []; }
+        catch (e) { return []; }
+    }
+
+    function pickVoice(preferredLangs = ['es-PE', 'es-BO', 'es-ES', 'es']) {
+        const voices = getVoicesSafe();
+        if (!voices.length) return null;
+
+        const norm = (s) => String(s || '').toLowerCase();
+        const langs = preferredLangs.map(l => norm(l));
+
+        for (const l of langs) {
+            const v = voices.find(vv => norm(vv.lang) === l);
+            if (v) return v;
         }
-        
-        function renderizarPregunta() {
-            const palabraActual = palabras[indiceActual];
-            opciones = generarOpciones(palabraActual.palabra_espanol, palabras, indiceActual);
-            respuestaSeleccionada = false;
-            
-            let html = `
-                <div class="tarjeta">
-                    <div class="pregunta">❓ ${palabraActual.palabra_quechua}</div>
-                    <div class="opciones">
-                        ${opciones.map((opcion, idx) => `
-                            <div class="opcion" onclick="verificarRespuesta('${opcion.replace(/'/g, "\\'")}', this)">
-                                ${opcion}
-                            </div>
-                        `).join('')}
-                    </div>
-                    <div id="feedback"></div>
-                    <div id="btn-siguiente"></div>
-                </div>
-            `;
-            
-            document.getElementById('game-container').innerHTML = html;
+        for (const l of langs) {
+            const v = voices.find(vv => norm(vv.lang).startsWith(l));
+            if (v) return v;
         }
-        
-        function verificarRespuesta(seleccion, element) {
-            if(respuestaSeleccionada) return;
-            respuestaSeleccionada = true;
-            
-            const palabraActual = palabras[indiceActual];
-            const feedbackDiv = document.getElementById('feedback');
-            
-            if(seleccion === palabraActual.palabra_espanol) {
-                puntuacion += palabraActual.puntos;
-                feedbackDiv.innerHTML = '<div class="mensaje feedback-correcto">✅ ¡Correcto! Muy bien 👍</div>';
-                element.classList.add('correcta');
-            } else {
-                feedbackDiv.innerHTML = `<div class="mensaje feedback-incorrecto">❌ Incorrecto. La respuesta correcta es: ${palabraActual.palabra_espanol}</div>`;
-                element.classList.add('incorrecta');
-                document.querySelectorAll('.opcion').forEach(el => {
-                    if(el.innerText === palabraActual.palabra_espanol) {
-                        el.classList.add('correcta');
-                    }
-                });
-            }
-            
-            document.getElementById('puntuacion').innerHTML = `⭐ Puntuación: ${puntuacion}`;
-            
-            document.querySelectorAll('.opcion').forEach(el => {
-                el.style.pointerEvents = 'none';
+        const vEs = voices.find(vv => norm(vv.lang).startsWith('es'));
+        return vEs || voices[0] || null;
+    }
+
+    function ensureVoices() {
+        if (!AUDIO.supported) return;
+        const voices = getVoicesSafe();
+        if (voices.length) {
+            AUDIO.voicesReady = true;
+            AUDIO.selectedVoice = AUDIO.selectedVoice || pickVoice();
+        }
+    }
+
+    if (AUDIO.supported) {
+        ensureVoices();
+        window.speechSynthesis.onvoiceschanged = () => ensureVoices();
+    }
+
+    function stopSpeech() {
+        if (!AUDIO.supported) return;
+        try { window.speechSynthesis.cancel(); } catch (e) {}
+    }
+
+    function speakText(text, opts = {}) {
+        const t = String(text || '').trim();
+        if (!t) return;
+
+        if (!AUDIO.supported) {
+            showAudioUnsupportedOnce();
+            return;
+        }
+
+        ensureVoices();
+        stopSpeech();
+
+        const utter = new SpeechSynthesisUtterance(t);
+        utter.lang = opts.lang || 'es-PE';
+        utter.rate = typeof opts.rate === 'number' ? opts.rate : 0.95;
+        utter.pitch = typeof opts.pitch === 'number' ? opts.pitch : 1.05;
+        utter.volume = typeof opts.volume === 'number' ? opts.volume : 1;
+
+        const voice = opts.voice || AUDIO.selectedVoice || pickVoice([utter.lang, 'es-PE', 'es-BO', 'es-ES', 'es']);
+        if (voice) utter.voice = voice;
+
+        AUDIO.last = { text: t, lang: utter.lang, rate: utter.rate, pitch: utter.pitch };
+
+        try { window.speechSynthesis.speak(utter); }
+        catch (e) { showAudioUnsupportedOnce(); }
+    }
+
+    function speakQuechua(text) {
+        speakText(text, { lang: 'es-PE', rate: 0.90, pitch: 1.03 });
+        updateAudioBannerSubtitle(`Último audio: ${text}`);
+    }
+
+    function speakSpanish(text) {
+        speakText(text, { lang: 'es-PE', rate: 0.98, pitch: 1.02 });
+        updateAudioBannerSubtitle(`Último audio: ${text}`);
+    }
+
+    function repeatLastAudio() {
+        if (!AUDIO.last.text) return;
+        speakText(AUDIO.last.text, { lang: AUDIO.last.lang, rate: AUDIO.last.rate, pitch: AUDIO.last.pitch });
+    }
+
+    let audioUnsupportedShown = false;
+    function showAudioUnsupportedOnce() {
+        if (audioUnsupportedShown) return;
+        audioUnsupportedShown = true;
+        const el = document.getElementById('gameContent');
+        if (!el) return;
+        const warning = `
+          <div class="feedback feedback-incorrect" style="margin-bottom:12px;">
+            ⚠️ Tu navegador no soporta Web Speech API (audio). Prueba en Chrome / Edge actualizado.
+          </div>
+        `;
+        el.innerHTML = warning + el.innerHTML;
+    }
+
+    function audioBannerHtml(modeLabel) {
+        const disabled = AUDIO.supported ? '' : 'disabled';
+        const sub = AUDIO.supported ? 'Toca 🔊 para escuchar la pronunciación.' : 'Audio no disponible en este navegador.';
+        return `
+          <div class="audio-banner" id="audioBanner">
+            <div class="ab-left">
+              <div class="ab-title">🔊 ${escapeHtml(modeLabel)}</div>
+              <div class="ab-sub" id="audioBannerSub">${escapeHtml(sub)}</div>
+            </div>
+            <div class="ab-actions">
+              <button class="audio-btn small" ${disabled} onclick="repeatLastAudio()">⟲ Repetir</button>
+              <button class="audio-btn small" ${disabled} onclick="stopSpeech()">⏹️ Parar</button>
+            </div>
+          </div>
+        `;
+    }
+
+    function updateAudioBannerSubtitle(text) {
+        const s = document.getElementById('audioBannerSub');
+        if (!s) return;
+        s.textContent = String(text || '');
+    }
+
+    function roundIntroForMode(mode) {
+        if (mode === 'multiple') return { label: 'Opción múltiple', intro: 'Escucha la palabra y elige la respuesta correcta.' };
+        if (mode === 'flashcards') return { label: 'Flashcards', intro: 'Escucha y escribe la traducción en español.' };
+        if (mode === 'match') return { label: 'Relacionar', intro: 'Escucha y relaciona: quechua con español.' };
+        return { label: '¿Cómo se dice?', intro: 'Escucha y escribe la palabra en quechua.' };
+    }
+
+    function speakRoundIntro(mode) {
+        const { intro } = roundIntroForMode(mode);
+        speakSpanish(intro);
+    }
+
+    function renderQuechuaSpeakable(word, opts = {}) {
+        const w = String(word || '');
+        const size = opts.size === 'small' ? 'small' : '';
+        return `
+          <span class="speakable" onclick="speakQuechua('${w.replace(/'/g, "\\'")}')">
+            <span class="q-word">${escapeHtml(w)}</span>
+            <button class="audio-btn ${size}" ${AUDIO.supported ? '' : 'disabled'} onclick="event.stopPropagation(); speakQuechua('${w.replace(/'/g, "\\'")}')">🔊</button>
+          </span>
+        `;
+    }
+
+    function actualizarUI() {
+        document.getElementById('vidasDisplay').innerText = vidas;
+        document.getElementById('puntosDisplay').innerText = puntos;
+        let progreso = palabras.length > 0 ? Math.round((currentIndex / palabras.length) * 100) : 0;
+        document.getElementById('progressFill').style.width = progreso + '%';
+        document.getElementById('progresoText').innerText = `${currentIndex}/${palabras.length}`;
+    }
+
+    function gameOver() {
+        document.getElementById('modalMessage').innerHTML = `⭐ Puntos: ${puntos}<br>❤️ Vidas restantes: ${vidas}<br>📚 Palabras: ${currentIndex}/${palabras.length}`;
+        document.getElementById('resultModal').style.display = 'flex';
+    }
+
+    function cerrarModalYReiniciar() {
+        document.getElementById('resultModal').style.display = 'none';
+        currentIndex = 0;
+        puntos = 0;
+        vidas = 5;
+        waitingResponse = false;
+        actualizarUI();
+        cargarJuego();
+    }
+
+    function siguientePalabra() {
+        if (currentIndex + 1 < palabras.length) {
+            currentIndex++;
+            cargarJuego();
+        } else {
+            gameOver();
+        }
+    }
+
+    // ===================== MODO MÚLTIPLE =====================
+    function cargarMultiple() {
+        const palabra = palabras[currentIndex];
+        let opciones = [palabra.palabra_espanol];
+        let otras = palabras.filter((_, i) => i !== currentIndex);
+        otras.sort(() => Math.random() - 0.5);
+        for (let i = 0; i < Math.min(3, otras.length); i++) opciones.push(otras[i].palabra_espanol);
+        opciones.sort(() => Math.random() - 0.5);
+
+        const intro = roundIntroForMode('multiple');
+        let html = `
+            ${audioBannerHtml(intro.label)}
+            <div class="question-word">❓ ¿Qué significa "${renderQuechuaSpeakable(palabra.palabra_quechua)}"?</div>
+            <div class="options-grid" id="opcionesGrid">
+                ${opciones.map(op => `<div class="option-btn" onclick="checkMultiple('${op.replace(/'/g, "\\'")}', this)">${op}</div>`).join('')}
+            </div>
+            <div id="feedbackMultiple"></div>
+            <div id="nextBtn"></div>
+        `;
+        document.getElementById('gameContent').innerHTML = html;
+        speakRoundIntro('multiple');
+        speakQuechua(palabra.palabra_quechua);
+    }
+
+    window.checkMultiple = function(selected, el) {
+        if (waitingResponse) return;
+        const palabra = palabras[currentIndex];
+        const feedbackDiv = document.getElementById('feedbackMultiple');
+        if (selected === palabra.palabra_espanol) {
+            puntos += palabra.puntos;
+            feedbackDiv.innerHTML = '<div class="feedback feedback-correct">✅ ¡Correcto!</div>';
+            el.classList.add('correct');
+            waitingResponse = true;
+            document.getElementById('nextBtn').innerHTML = '<button class="next-btn" onclick="siguientePalabra()">Siguiente →</button>';
+        } else {
+            vidas--;
+            actualizarUI();
+            feedbackDiv.innerHTML = `<div class="feedback feedback-incorrect">❌ Incorrecto. Era: ${palabra.palabra_espanol}</div>`;
+            el.classList.add('incorrect');
+            document.querySelectorAll('.option-btn').forEach(btn => {
+                if (btn.innerText === palabra.palabra_espanol) btn.classList.add('correct');
             });
-            
-            let botonHtml = '';
-            if(indiceActual + 1 < palabras.length) {
-                botonHtml = '<button class="siguiente" onclick="siguientePalabra()">Siguiente palabra →</button>';
-            } else {
-                botonHtml = '<button class="siguiente" onclick="terminarJuego()">🏆 Ver resultado final 🏆</button>';
-            }
-            document.getElementById('btn-siguiente').innerHTML = botonHtml;
+            waitingResponse = true;
+            if (vidas <= 0) gameOver();
+            else document.getElementById('nextBtn').innerHTML = '<button class="next-btn" onclick="siguientePalabra()">Siguiente →</button>';
         }
-        
-        function siguientePalabra() {
-            indiceActual++;
-            renderizarPregunta();
-        }
-        
-        function terminarJuego() {
-            let mensajeFinal = '';
-            let totalMaximo = palabras.reduce((sum, p) => sum + p.puntos, 0);
-            if(puntuacion === totalMaximo) {
-                mensajeFinal = '🎉 ¡PERFECTO! Eres un experto en quechua 🎉';
-            } else if(puntuacion >= totalMaximo * 0.7) {
-                mensajeFinal = '👍 ¡Muy bien! Sigue practicando 👍';
-            } else {
-                mensajeFinal = '💪 ¡Buen intento! Vuelve a jugar para mejorar 💪';
-            }
-            
-            document.getElementById('game-container').innerHTML = `
-                <div class="tarjeta">
-                    <div class="pregunta">🏁 ¡Juego completado! 🏁</div>
-                    <p style="font-size: 2em; margin: 20px;">⭐ ${puntuacion} / ${totalMaximo} puntos ⭐</p>
-                    <p style="font-size: 1.2em; margin-bottom: 30px;">${mensajeFinal}</p>
-                    <a href="{{ url('juego/'.$categoria->id) }}" class="siguiente" style="display: inline-block;">🔄 Jugar de nuevo</a>
-                    <br><br>
-                    <a href="{{ url('/') }}" class="volver" style="display: inline-block;">← Volver a categorías</a>
+        actualizarUI();
+        document.querySelectorAll('.option-btn').forEach(btn => btn.style.pointerEvents = 'none');
+    };
+
+    // ===================== MODO FLASHCARDS =====================
+    function cargarFlashcards() {
+        const palabra = palabras[currentIndex];
+        const intro = roundIntroForMode('flashcards');
+        let html = `
+            ${audioBannerHtml(intro.label)}
+            <div class="flashcard" id="flashcard">
+                <div class="flashcard-question">📖 ${renderQuechuaSpeakable(palabra.palabra_quechua)}</div>
+                <div class="audio-pill">
+                    <button class="audio-btn small" ${AUDIO.supported ? '' : 'disabled'} onclick="speakQuechua('${palabra.palabra_quechua.replace(/'/g, "\\'")}')">🔊 Escuchar</button>
+                    <button class="audio-btn small" ${AUDIO.supported ? '' : 'disabled'} onclick="repeatLastAudio()">⟲ Repetir</button>
                 </div>
-            `;
-            document.getElementById('puntuacion').innerHTML = `🏆 Puntuación final: ${puntuacion}`;
+                <div class="flashcard-answer" id="flashAnswer">${palabra.palabra_espanol}</div>
+                <input type="text" id="flashInput" class="flashcard-input" placeholder="Escribe la traducción..." autocomplete="off">
+                <button class="check-btn" id="checkFlashBtn">Verificar</button>
+                <div id="feedbackFlash"></div>
+                <div id="nextFlashBtn"></div>
+            </div>
+        `;
+        document.getElementById('gameContent').innerHTML = html;
+        document.getElementById('checkFlashBtn').onclick = () => verificarFlashcard();
+        speakRoundIntro('flashcards');
+        speakQuechua(palabra.palabra_quechua);
+    }
+
+    function verificarFlashcard() {
+        if (waitingResponse) return;
+        const palabra = palabras[currentIndex];
+        const input = document.getElementById('flashInput').value.trim().toLowerCase();
+        const correcta = palabra.palabra_espanol.toLowerCase();
+        const feedback = document.getElementById('feedbackFlash');
+        if (input === correcta) {
+            puntos += palabra.puntos;
+            feedback.innerHTML = '<div class="feedback feedback-correct">✅ Correcto</div>';
+            waitingResponse = true;
+            document.getElementById('nextFlashBtn').innerHTML = '<button class="next-btn" onclick="siguientePalabra()">Siguiente →</button>';
+        } else {
+            vidas--;
+            actualizarUI();
+            feedback.innerHTML = `<div class="feedback feedback-incorrect">❌ Incorrecto. Era: ${palabra.palabra_espanol}</div>`;
+            waitingResponse = true;
+            if (vidas <= 0) gameOver();
+            else document.getElementById('nextFlashBtn').innerHTML = '<button class="next-btn" onclick="siguientePalabra()">Siguiente →</button>';
         }
-        
-        renderizarPregunta();
-    </script>
-    @endif
+        actualizarUI();
+        document.getElementById('flashInput').disabled = true;
+    }
+
+    // ===================== MODO RELACIONAR =====================
+    function cargarMatch() {
+        let quechuas = [...palabras];
+        let espanoles = [...palabras];
+        quechuas.sort(() => Math.random() - 0.5);
+        espanoles.sort(() => Math.random() - 0.5);
+        matchPairs = palabras.map(p => ({ id: p.id, que: p.palabra_quechua, es: p.palabra_espanol, matched: false }));
+        matchMatched = 0;
+
+        let html = `
+            ${audioBannerHtml(roundIntroForMode('match').label)}
+            <div class="match-container">
+                <div class="match-col"><h4>🇵🇪 Quechua</h4><div id="colQuechua"></div></div>
+                <div class="match-col"><h4>🇪🇸 Español</h4><div id="colEspanol"></div></div>
+            </div>
+            <div id="matchFeedback"></div>
+            <div id="nextMatchBtn"></div>
+        `;
+        document.getElementById('gameContent').innerHTML = html;
+        const colQ = document.getElementById('colQuechua');
+        const colE = document.getElementById('colEspanol');
+        quechuas.forEach(p => {
+            let div = document.createElement('div');
+            div.className = 'match-item';
+            div.innerHTML = `<span class="mi-text">${escapeHtml(p.palabra_quechua)}</span><button class="mi-audio" ${AUDIO.supported ? '' : 'disabled'} title="Escuchar">🔊</button>`;
+            div.dataset.id = p.id;
+            div.dataset.type = 'que';
+            div.querySelector('.mi-audio').onclick = (e) => { e.stopPropagation(); speakQuechua(p.palabra_quechua); };
+            div.onclick = () => selectMatchItem(div);
+            colQ.appendChild(div);
+        });
+        espanoles.forEach(p => {
+            let div = document.createElement('div');
+            div.className = 'match-item';
+            div.innerHTML = `<span class="mi-text">${escapeHtml(p.palabra_espanol)}</span>`;
+            div.dataset.id = p.id;
+            div.dataset.type = 'es';
+            div.onclick = () => selectMatchItem(div);
+            colE.appendChild(div);
+        });
+        matchSelected = null;
+        speakRoundIntro('match');
+    }
+
+    function selectMatchItem(el) {
+        if (el.classList.contains('matched')) return;
+        if (matchSelected === null) {
+            document.querySelectorAll('.match-item').forEach(i => i.classList.remove('selected'));
+            el.classList.add('selected');
+            matchSelected = el;
+        } else {
+            if (matchSelected.dataset.type === el.dataset.type) {
+                document.querySelectorAll('.match-item').forEach(i => i.classList.remove('selected'));
+                matchSelected = null;
+                return;
+            }
+            const queItem = matchSelected.dataset.type === 'que' ? matchSelected : el;
+            const esItem = matchSelected.dataset.type === 'es' ? matchSelected : el;
+            if (parseInt(queItem.dataset.id) === parseInt(esItem.dataset.id)) {
+                queItem.classList.add('matched');
+                esItem.classList.add('matched');
+                queItem.classList.remove('selected');
+                esItem.classList.remove('selected');
+                puntos += 20;
+                matchMatched++;
+                actualizarUI();
+                document.getElementById('matchFeedback').innerHTML = '<div class="feedback feedback-correct">✅ Pareja correcta</div>';
+                if (matchMatched === palabras.length) {
+                    document.getElementById('nextMatchBtn').innerHTML = '<button class="next-btn" onclick="gameOver()">Ver resultados →</button>';
+                }
+            } else {
+                vidas--;
+                actualizarUI();
+                document.getElementById('matchFeedback').innerHTML = '<div class="feedback feedback-incorrect">❌ Pareja incorrecta</div>';
+                if (vidas <= 0) gameOver();
+            }
+            matchSelected = null;
+            document.querySelectorAll('.match-item').forEach(i => i.classList.remove('selected'));
+        }
+    }
+
+    // ===================== MODO ESCRIBIR =====================
+    function cargarEscribir() {
+        const palabra = palabras[currentIndex];
+        const intro = roundIntroForMode('escribir');
+        let html = `
+            ${audioBannerHtml(intro.label)}
+            <div class="question-word">✍️ ¿Cómo se dice "${escapeHtml(palabra.palabra_espanol)}" en quechua?</div>
+            <div class="audio-pill">
+                <button class="audio-btn small" ${AUDIO.supported ? '' : 'disabled'} onclick="speakSpanish('¿Cómo se dice ${palabra.palabra_espanol.replace(/'/g, "\\'")} en quechua?')">🔊 Escuchar consigna</button>
+                <button class="audio-btn small" ${AUDIO.supported ? '' : 'disabled'} onclick="repeatLastAudio()">⟲ Repetir</button>
+            </div>
+            <input type="text" id="escribirInput" class="escribir-input" placeholder="Escribe en quechua..." autocomplete="off">
+            <button class="check-btn" id="checkEscribirBtn">Verificar</button>
+            <div id="feedbackEscribir"></div>
+            <div id="nextEscribirBtn"></div>
+        `;
+        document.getElementById('gameContent').innerHTML = html;
+        document.getElementById('checkEscribirBtn').onclick = () => verificarEscribir();
+        speakRoundIntro('escribir');
+    }
+
+    function verificarEscribir() {
+        if (waitingResponse) return;
+        const palabra = palabras[currentIndex];
+        const input = document.getElementById('escribirInput').value.trim().toLowerCase();
+        const correcta = palabra.palabra_quechua.toLowerCase();
+        const feedback = document.getElementById('feedbackEscribir');
+        if (input === correcta) {
+            puntos += palabra.puntos;
+            feedback.innerHTML = `<div class="feedback feedback-correct">✅ Correcto</div>
+                <div class="audio-pill">
+                    <button class="audio-btn small" ${AUDIO.supported ? '' : 'disabled'} onclick="speakQuechua('${palabra.palabra_quechua.replace(/'/g, "\\'")}')">🔊 Escuchar respuesta</button>
+                    <button class="audio-btn small" ${AUDIO.supported ? '' : 'disabled'} onclick="repeatLastAudio()">⟲ Repetir</button>
+                </div>`;
+            waitingResponse = true;
+            document.getElementById('nextEscribirBtn').innerHTML = '<button class="next-btn" onclick="siguientePalabra()">Siguiente →</button>';
+            speakQuechua(palabra.palabra_quechua);
+        } else {
+            vidas--;
+            actualizarUI();
+            feedback.innerHTML = `<div class="feedback feedback-incorrect">❌ Incorrecto. Era: ${escapeHtml(palabra.palabra_quechua)}</div>
+                <div class="audio-pill">
+                    <button class="audio-btn small" ${AUDIO.supported ? '' : 'disabled'} onclick="speakQuechua('${palabra.palabra_quechua.replace(/'/g, "\\'")}')">🔊 Escuchar respuesta</button>
+                    <button class="audio-btn small" ${AUDIO.supported ? '' : 'disabled'} onclick="repeatLastAudio()">⟲ Repetir</button>
+                </div>`;
+            waitingResponse = true;
+            if (vidas <= 0) gameOver();
+            else document.getElementById('nextEscribirBtn').innerHTML = '<button class="next-btn" onclick="siguientePalabra()">Siguiente →</button>';
+            speakQuechua(palabra.palabra_quechua);
+        }
+        actualizarUI();
+        document.getElementById('escribirInput').disabled = true;
+    }
+
+    // ===================== CONTROL PRINCIPAL =====================
+    function cargarJuego() {
+        waitingResponse = false;
+        if (vidas <= 0) {
+            gameOver();
+            return;
+        }
+        if (!AUDIO.supported) showAudioUnsupportedOnce();
+        if (currentMode === 'multiple') cargarMultiple();
+        else if (currentMode === 'flashcards') cargarFlashcards();
+        else if (currentMode === 'match') cargarMatch();
+        else if (currentMode === 'escribir') cargarEscribir();
+        actualizarUI();
+    }
+
+    document.querySelectorAll('.mode-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+            document.querySelectorAll('.mode-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            currentMode = btn.dataset.mode;
+            currentIndex = 0;
+            puntos = 0;
+            vidas = 5;
+            waitingResponse = false;
+            actualizarUI();
+            cargarJuego();
+        });
+    });
+
+    // Partículas
+    for (let i = 0; i < 40; i++) {
+        let p = document.createElement('div');
+        p.className = 'gp';
+        p.style.left = Math.random() * 100 + '%';
+        p.style.bottom = Math.random() * 100 + '%';
+        p.style.animationDuration = 3 + Math.random() * 5 + 's';
+        p.style.animationDelay = Math.random() * 5 + 's';
+        document.getElementById('particles').appendChild(p);
+    }
+
+    cargarJuego();
+</script>
 </body>
 </html>
