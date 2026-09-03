@@ -4,6 +4,12 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
     <title>BOLIQUECHUA - Aprende Quechua</title>
+    <script>
+        (function() {
+            var theme = localStorage.getItem('boliquechua_theme') || 'dark';
+            document.documentElement.setAttribute('data-theme', theme);
+        })();
+    </script>
     <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700;800&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
     <style>
         /* ============================
@@ -932,6 +938,186 @@
         .logro-desc { font-weight: 800; color: rgba(243, 230, 211, 0.62); font-size: .92em; margin-top: 2px; }
         .logro-locked { opacity: .35; filter: grayscale(.85); }
 
+        /* ====== THEME TOGGLE BUTTON ====== */
+        .theme-toggle-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 7px;
+            background: var(--card);
+            border: 1px solid var(--border);
+            color: var(--text);
+            padding: 8px 14px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 0.95em;
+            font-weight: 700;
+            letter-spacing: 1px;
+            transition: all 0.22s var(--ease);
+            user-select: none;
+        }
+        .theme-toggle-btn:hover {
+            background: var(--card2);
+            border-color: var(--gold);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(255, 209, 102, 0.2);
+        }
+        .theme-toggle-btn:active {
+            transform: translateY(0) scale(0.98);
+        }
+        .theme-icon {
+            font-size: 1.1em;
+            display: inline-block;
+            transition: transform 0.3s var(--ease);
+        }
+        .theme-toggle-btn:hover .theme-icon {
+            transform: rotate(25deg) scale(1.15);
+        }
+        .theme-lbl {
+            font-size: 0.88em;
+            font-weight: 800;
+            text-transform: uppercase;
+        }
+
+        /* ====== MODO CLARO (LIGHT THEME) ====== */
+        html[data-theme="light"] {
+            --bg0: #fbf8f3;
+            --bg1: #f3ece0;
+            --card: rgba(255, 255, 255, 0.88);
+            --card2: rgba(255, 255, 255, 0.96);
+            --text: #23150c;
+            --muted: #6b5344;
+            --muted2: #8a7364;
+            --border: rgba(214, 60, 10, 0.18);
+            --border2: rgba(201, 133, 0, 0.22);
+            --shadow: 0 16px 45px rgba(90, 40, 10, 0.10);
+            --shadow2: 0 8px 25px rgba(90, 40, 10, 0.08);
+        }
+
+        html[data-theme="light"] body {
+            color: var(--text);
+            background: radial-gradient(1200px 700px at 20% 10%, rgba(255, 122, 62, 0.14), transparent 55%),
+                        radial-gradient(900px 520px at 85% 22%, rgba(0, 201, 167, 0.10), transparent 60%),
+                        radial-gradient(900px 650px at 55% 92%, rgba(245, 166, 35, 0.12), transparent 62%),
+                        linear-gradient(180deg, var(--bg0), var(--bg1) 55%, #eae0cf);
+        }
+
+        html[data-theme="light"] #topbar {
+            background: rgba(251, 248, 243, 0.90);
+            border-bottom: 1px solid rgba(214, 60, 10, 0.16);
+        }
+        html[data-theme="light"] #navbar {
+            background: rgba(251, 248, 243, 0.92);
+            border-top: 1px solid rgba(214, 60, 10, 0.16);
+        }
+
+        html[data-theme="light"] .logo {
+            color: #23150c;
+            text-shadow: none;
+        }
+
+        html[data-theme="light"] .stat-chip {
+            background: rgba(255, 255, 255, 0.92);
+            border-color: rgba(214, 60, 10, 0.16);
+            box-shadow: 0 4px 14px rgba(90, 40, 10, 0.06);
+        }
+        html[data-theme="light"] .sm-chip {
+            background: rgba(255, 255, 255, 0.92);
+            border-color: rgba(214, 60, 10, 0.16);
+        }
+
+        html[data-theme="light"] .cat-card {
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.95), rgba(248, 243, 235, 0.90));
+            border-color: rgba(214, 60, 10, 0.16);
+            box-shadow: 0 10px 30px rgba(90, 40, 10, 0.07);
+        }
+        html[data-theme="light"] .cat-card:hover {
+            border-color: rgba(201, 133, 0, 0.35);
+            box-shadow: 0 18px 45px rgba(90, 40, 10, 0.13);
+        }
+
+        html[data-theme="light"] .cc-name {
+            color: #23150c;
+            text-shadow: none;
+        }
+        html[data-theme="light"] .cc-arrow {
+            background: rgba(214, 60, 10, 0.06);
+            border-color: rgba(214, 60, 10, 0.16);
+        }
+        html[data-theme="light"] .cc-arrow svg {
+            stroke: #6b5344;
+        }
+
+        html[data-theme="light"] #submenu {
+            background: rgba(251, 248, 243, 0.95);
+        }
+        html[data-theme="light"] .sm-cat-name {
+            color: #23150c;
+        }
+        html[data-theme="light"] .sm-cat-img {
+            background: #ffffff;
+            border-color: rgba(214, 60, 10, 0.18);
+            box-shadow: 0 8px 20px rgba(90, 40, 10, 0.08);
+        }
+        html[data-theme="light"] .sm-back {
+            background: #ffffff;
+            border-color: rgba(214, 60, 10, 0.18);
+        }
+        html[data-theme="light"] .sm-back svg {
+            stroke: #23150c;
+        }
+        html[data-theme="light"] .mode-card {
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.96), rgba(248, 243, 235, 0.92));
+            border-color: rgba(214, 60, 10, 0.16);
+            box-shadow: 0 10px 30px rgba(90, 40, 10, 0.08);
+        }
+        html[data-theme="light"] .mode-card:hover {
+            border-color: rgba(201, 133, 0, 0.35);
+            box-shadow: 0 18px 45px rgba(90, 40, 10, 0.13);
+        }
+        html[data-theme="light"] .mc-name {
+            color: #23150c;
+        }
+        html[data-theme="light"] .mc-icon {
+            background: rgba(214, 60, 10, 0.08);
+            border-color: rgba(214, 60, 10, 0.18);
+        }
+        html[data-theme="light"] .mc-icon svg {
+            stroke: #23150c;
+        }
+        html[data-theme="light"] .mc-badge {
+            background: rgba(214, 60, 10, 0.06);
+        }
+
+        html[data-theme="light"] .sheet {
+            background:
+                radial-gradient(540px 260px at 18% 0%, rgba(245, 166, 35, 0.12), transparent 60%),
+                radial-gradient(560px 280px at 85% 0%, rgba(0, 201, 167, 0.08), transparent 62%),
+                linear-gradient(180deg, #ffffff, #f7f1e6);
+            border-color: rgba(214, 60, 10, 0.20);
+            box-shadow: 0 20px 60px rgba(90, 40, 10, 0.18);
+        }
+        html[data-theme="light"] .profile-name {
+            color: #23150c;
+        }
+        html[data-theme="light"] .profile-stats,
+        html[data-theme="light"] .logro-item {
+            background: rgba(240, 231, 219, 0.7);
+            border-color: rgba(214, 60, 10, 0.14);
+        }
+        html[data-theme="light"] .logro-name {
+            color: #23150c;
+        }
+        html[data-theme="light"] .sh-btn {
+            background: rgba(240, 231, 219, 0.85);
+            border-color: rgba(214, 60, 10, 0.2);
+            color: #23150c;
+        }
+        html[data-theme="light"] .sh-btn:hover {
+            background: rgba(230, 218, 202, 0.95);
+        }
+
         /* ====== RESPONSIVE ====== */
         @media (max-width: 768px) {
             .topbar-center { display: none; }
@@ -945,6 +1131,132 @@
             #main { padding: 16px 14px 18px; }
             .cat-grid { grid-template-columns: 1fr; }
             .sm-grid { grid-template-columns: 1fr; }
+            .theme-lbl { display: none; }
+            .theme-toggle-btn { padding: 7px 10px; border-radius: 50%; }
+            .duo-node-wrapper { transform: translateX(calc(var(--tx, 0px) * 0.4)) !important; }
+        }
+        .duo-section { margin-bottom: 40px; }
+        .duo-section-title {
+            font-family: 'Rajdhani', sans-serif;
+            font-size: clamp(1.4em, 2vw, 2em);
+            font-weight: 900;
+            letter-spacing: 2px;
+            color: #fff;
+            background: rgba(255, 74, 16, 0.1);
+            padding: 12px 24px;
+            border-radius: 20px;
+            text-transform: uppercase;
+            text-align: center;
+            border: 1px solid rgba(255, 74, 16, 0.3);
+            margin-bottom: 30px;
+        }
+        .duo-path {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+            padding: 20px 0;
+            position: relative;
+        }
+        .duo-node-wrapper {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            width: 120px;
+            transform: translateX(var(--tx, 0px));
+            transition: transform 0.3s var(--ease);
+        }
+        .duo-node {
+            width: 85px;
+            height: 85px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+            text-decoration: none;
+            position: relative;
+            box-shadow: 0 8px 0 rgba(0,0,0,0.2), 0 15px 20px rgba(0,0,0,0.4);
+            border: 4px solid transparent;
+            transition: transform 0.2s;
+        }
+        .duo-node:active { transform: translateY(8px); box-shadow: 0 0 0 rgba(0,0,0,0.2), 0 5px 10px rgba(0,0,0,0.4); }
+        .duo-node.locked {
+            background: #2a2a2a;
+            border-color: #444;
+            color: #666;
+            cursor: not-allowed;
+            box-shadow: 0 8px 0 #1a1a1a, 0 15px 20px rgba(0,0,0,0.3);
+        }
+        .duo-node.locked:active { transform: none; box-shadow: 0 8px 0 #1a1a1a, 0 15px 20px rgba(0,0,0,0.3); }
+        .duo-node.completed {
+            background: linear-gradient(135deg, var(--gold), var(--pri));
+            border-color: var(--gold);
+            color: #fff;
+        }
+        .duo-node.active {
+            background: linear-gradient(135deg, var(--pri), var(--purple));
+            border-color: var(--pri-lt);
+            color: #fff;
+            transform: scale(1.1);
+            animation: pulseActive 2s infinite;
+        }
+        .duo-node.active:active { transform: scale(1.1) translateY(8px); }
+        @keyframes pulseActive {
+            0% { box-shadow: 0 8px 0 rgba(0,0,0,0.2), 0 0 0 0 rgba(255, 74, 16, 0.6); }
+            70% { box-shadow: 0 8px 0 rgba(0,0,0,0.2), 0 0 0 20px rgba(255, 74, 16, 0); }
+            100% { box-shadow: 0 8px 0 rgba(0,0,0,0.2), 0 0 0 0 rgba(255, 74, 16, 0); }
+        }
+        .duo-node-label {
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 1.1em;
+            font-weight: 700;
+            color: #fff;
+            text-align: center;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            background: rgba(0,0,0,0.5);
+            padding: 4px 10px;
+            border-radius: 12px;
+        }
+        .progress-ring-badge {
+            position: absolute;
+            top: -5px;
+            right: -10px;
+            background: #fff;
+            color: var(--pri);
+            font-size: 12px;
+            font-weight: 900;
+            padding: 4px 8px;
+            border-radius: 12px;
+            border: 2px solid var(--pri);
+            box-shadow: 0 2px 4px rgba(0,0,0,0.3);
+            font-family: 'Nunito', sans-serif;
+        }
+        .completed-badge {
+            position: absolute;
+            bottom: -5px;
+            right: -5px;
+            font-size: 20px;
+            filter: drop-shadow(0 2px 4px rgba(0,0,0,0.4));
+        }
+
+        /* html[data-theme="light"] adaptations */
+        html[data-theme="light"] .duo-section-title {
+            color: #23150c;
+            background: rgba(214, 60, 10, 0.08);
+            border-color: rgba(214, 60, 10, 0.2);
+        }
+        html[data-theme="light"] .duo-node.locked {
+            background: #e0e0e0;
+            border-color: #ccc;
+            box-shadow: 0 8px 0 #b0b0b0, 0 15px 20px rgba(0,0,0,0.1);
+        }
+        html[data-theme="light"] .duo-node-label {
+            color: #23150c;
+            background: rgba(255,255,255,0.7);
         }
     </style>
 </head>
@@ -981,7 +1293,35 @@
             <div class="stat-chip str"><svg viewBox="0 0 24 24" fill="none" stroke="#F5A623" stroke-width="2.2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg><span class="stat-chip-val">{{ $racha }}</span></div>
             <div class="stat-chip pts"><svg viewBox="0 0 24 24" fill="#00C9A7"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><span class="stat-chip-val">{{ $puntuacion }}</span></div>
         </div>
-        <button class="avatar-btn" onclick="showProfile()"><svg viewBox="0 0 24 24" fill="none" stroke="#F0DCC0" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg></button>
+        <div style="display: flex; align-items: center; gap: 10px;">
+            <button class="theme-toggle-btn" id="themeToggleBtn" onclick="toggleTheme()" title="Cambiar modo claro / oscuro">
+                <span class="theme-icon">☀️</span>
+                <span class="theme-lbl">Modo</span>
+            </button>
+            <button class="avatar-btn" onclick="window.location.href='{{ route('profile.edit') }}'" title="Ver mi perfil">
+                @if(isset($avatar) && (str_starts_with($avatar, '/uploads/') || str_starts_with($avatar, 'http')))
+                    <img src="{{ asset($avatar) }}" alt="Avatar" style="width: 100%; height: 100%; border-radius: 50%; object-fit: cover;">
+                @elseif(isset($avatar) && $avatar === 'llama')
+                    <span style="font-size: 24px;">🦙</span>
+                @elseif(isset($avatar) && $avatar === 'condor')
+                    <span style="font-size: 24px;">🦅</span>
+                @elseif(isset($avatar) && $avatar === 'inca')
+                    <span style="font-size: 24px;">👑</span>
+                @elseif(isset($avatar) && $avatar === 'coya')
+                    <span style="font-size: 24px;">👸</span>
+                @elseif(isset($avatar) && $avatar === 'inti')
+                    <span style="font-size: 24px;">☀️</span>
+                @elseif(isset($avatar) && $avatar === 'chakana')
+                    <span style="font-size: 24px;">🏔️</span>
+                @elseif(isset($avatar) && $avatar === 'puma')
+                    <span style="font-size: 24px;">🏹</span>
+                @elseif(isset($avatar) && $avatar === 'diablada')
+                    <span style="font-size: 24px;">🎭</span>
+                @else
+                    <svg viewBox="0 0 24 24" fill="none" stroke="#F0DCC0" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+                @endif
+            </button>
+        </div>
     </header>
     <div class="stats-mobile" id="statsMobile">
         <div class="sm-chip hp"><svg viewBox="0 0 24 24" fill="#e74c3c"><path d="M12 21.593c-5.63-5.539-11-10.297-11-14.402 0-3.791 3.068-5.191 5.281-5.191 1.312 0 4.151.501 5.719 4.457 1.59-3.968 4.464-4.447 5.726-4.447 2.54 0 5.274 1.621 5.274 5.181 0 4.069-5.136 8.625-11 14.402z"/></svg><span class="sm-chip-val">{{ $vidas }}</span></div>
@@ -989,56 +1329,79 @@
         <div class="sm-chip pts"><svg viewBox="0 0 24 24" fill="#00C9A7"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><span class="sm-chip-val">{{ $puntuacion }}</span></div>
     </div>
     <main id="main">
-        <div class="sec-head"><div class="sec-line"></div><div class="sec-title">Elige una categoría</div><div class="sec-line" style="background:linear-gradient(270deg,var(--border),transparent)"></div></div>
-        <div class="cat-grid" id="catGrid">
-            @foreach($categorias as $cat)
-            <div class="cat-card" onclick="openSubmenu({{ $cat->id }}, '{{ $cat->nombre }}', '{{ $cat->icono ?? '' }}')">
-                <div class="cc-topbar"></div>
-                <div class="cc-body">
-                    <div class="cc-img-wrap">
-                        <svg viewBox="0 0 64 64" fill="none"><rect x="8" y="8" width="48" height="48" rx="10" fill="rgba(232,69,10,0.12)" stroke="rgba(232,69,10,0.4)" stroke-width="1.5"/><path d="M20 32 L32 20 L44 32 L44 46 L20 46 Z" fill="rgba(245,166,35,0.18)" stroke="#F5A623" stroke-width="1.5" stroke-linejoin="round"/><circle cx="32" cy="32" r="6" fill="rgba(232,69,10,0.25)" stroke="#E8450A" stroke-width="1.5"/></svg>
+        @php
+            $prev_completed = true;
+        @endphp
+
+        @foreach($secciones as $seccion)
+            <div class="duo-section">
+                <h2 class="duo-section-title">{{ $seccion->nombre }}</h2>
+                <div class="duo-path">
+                @foreach($seccion->circulos as $index => $circulo)
+                    @php
+                        $sub_totales = $circulo->sub_niveles->count();
+                        $sub_completados = $circulo->sub_niveles->filter(function($sn) use ($completados) {
+                            return in_array($sn->id, $completados);
+                        })->count();
+                        
+                        $is_completed = ($sub_totales > 0 && $sub_completados == $sub_totales);
+                        
+                        $is_active = false;
+                        $is_locked = true;
+                        
+                        if ($prev_completed) {
+                            $is_locked = false;
+                            if (!$is_completed) {
+                                $is_active = true;
+                                $prev_completed = false; // Bloquea los siguientes
+                            }
+                        }
+                        
+                        // Zigzag
+                        $offsets = [0, 45, 80, 45, 0, -45, -80, -45];
+                        $offset = $offsets[$index % 8];
+                    @endphp
+                    
+                    <div class="duo-node-wrapper" style="--tx: {{ $offset }}px;">
+                        @if($is_locked)
+                            <div class="duo-node locked" title="Bloqueado">
+                                <span class="icon">🔒</span>
+                            </div>
+                        @else
+                            <a href="{{ route('juego', $circulo->id) }}" class="duo-node {{ $is_active ? 'active' : 'completed' }}" title="{{ $circulo->nombre }}">
+                                <span class="icon">{{ $circulo->icono }}</span>
+                                @if($is_active)
+                                    <div class="progress-ring-badge">{{ $sub_completados }}/{{ $sub_totales }}</div>
+                                @endif
+                                @if($is_completed)
+                                    <div class="completed-badge">⭐</div>
+                                @endif
+                            </a>
+                        @endif
+                        <div class="duo-node-label">{{ $circulo->nombre }}</div>
                     </div>
-                    <div class="cc-name">{{ $cat->nombre }}</div>
-                    <div class="cc-cta">Seleccionar ▶</div>
+                @endforeach
                 </div>
-                <div class="cc-arrow"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg></div>
             </div>
-            @endforeach
-        </div>
+        @endforeach
+        <div style="height: 40px;"></div>
     </main>
     <nav id="navbar">
         <button class="nb-btn" onclick="window.location.href='{{ url('/categorias') }}'"><svg viewBox="0 0 24 24" fill="none" stroke="var(--muted)" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg><span class="nb-lbl">Inicio</span></button>
         <button class="nb-btn" onclick="showLogros()"><svg viewBox="0 0 24 24" fill="none" stroke="var(--muted)" stroke-width="2"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89L17 22l-5-3-5 3 1.523-9.11"/></svg><span class="nb-lbl">Logros</span></button>
-        <button class="nb-btn" onclick="showProfile()"><svg viewBox="0 0 24 24" fill="none" stroke="var(--muted)" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg><span class="nb-lbl">Perfil</span></button>
+        <button class="nb-btn" onclick="window.location.href='{{ route('profile.edit') }}'"><svg viewBox="0 0 24 24" fill="none" stroke="var(--muted)" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg><span class="nb-lbl">Perfil</span></button>
     </nav>
 </div>
 
-<!-- ========== SUBMENÚ ========== -->
-<div id="submenu">
-    <div class="sm-inner">
-        <div class="sm-header">
-            <div class="sm-back" onclick="closeSubmenu()"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.5"><polyline points="15 18 9 12 15 6"/></svg></div>
-            <div class="sm-cat-info"><div class="sm-cat-img" id="smCatImg"><svg viewBox="0 0 64 64" fill="none"><circle cx="32" cy="32" r="20" stroke="#E8450A" stroke-width="1.5" fill="rgba(232,69,10,0.1)"/></svg></div><div><div class="sm-cat-name" id="smCatName">Categoría</div><div class="sm-cat-sub">Elige tu modo de juego</div></div></div>
-        </div>
-        <div class="sm-divider"></div>
-        <div class="sm-sec-title">Modos de juego disponibles</div>
-        <div class="sm-grid" id="smGrid">
-            <a class="mode-card" href="#"><div class="mc-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></div><div class="mc-name">Opción Múltiple</div><div class="mc-desc">Elige la respuesta correcta entre varias opciones.</div><span class="mc-badge">Jugar ahora ▶</span></a>
-            <a class="mode-card" href="#"><div class="mc-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="3"/><line x1="2" y1="10" x2="22" y2="10"/></svg></div><div class="mc-name">Flashcards</div><div class="mc-desc">Voltea las tarjetas y memoriza palabras en quechua.</div><span class="mc-badge">Jugar ahora ▶</span></a>
-            <a class="mode-card" href="#"><div class="mc-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="6" cy="6" r="3"/><circle cx="18" cy="18" r="3"/><path d="M9 6h3a3 3 0 0 1 3 3v6"/></svg></div><div class="mc-name">Relacionar</div><div class="mc-desc">Conecta cada palabra en español con su traducción en quechua.</div><span class="mc-badge">Jugar ahora ▶</span></a>
-            <a class="mode-card" href="#"><div class="mc-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div><div class="mc-name">¿Cómo se dice?</div><div class="mc-desc">Escribe cómo se dice la palabra mostrada en quechua.</div><span class="mc-badge">Jugar ahora ▶</span></a>
-        </div>
-    </div>
-</div>
-
+<!-- Submenú eliminado -->
 <!-- ========== MODAL LOGROS ========== -->
 <div class="overlay" id="logrosModal" onclick="closeModal('logrosModal')">
     <div class="sheet" onclick="event.stopPropagation()">
         <div class="profile-ava"><svg viewBox="0 0 24 24" fill="#FFD166"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></div>
         <div class="profile-name">Mis Logros</div>
-        <div class="profile-stats"><div class="ps-item"><span class="ps-val">5</span><span class="ps-lbl">Lecciones</span></div><div class="ps-item"><span class="ps-val">120</span><span class="ps-lbl">Palabras</span></div></div>
+        <div class="profile-stats"><div class="ps-item"><span class="ps-val">6</span><span class="ps-lbl">Categorías</span></div><div class="ps-item"><span class="ps-val">{{ $puntuacion }}</span><span class="ps-lbl">Puntos</span></div></div>
         <hr class="sh-divider">
-        <div class="logro-list"><div class="logro-item"><svg viewBox="0 0 24 24" fill="#FFD166"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><div><div class="logro-name">Primera lección</div><div class="logro-desc">Completaste tu primera lección</div></div></div><div class="logro-item logro-locked"><svg viewBox="0 0 24 24" fill="none" stroke="#F5A623" stroke-width="2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg><div><div class="logro-name">Racha de 7 días</div><div class="logro-desc">Juega 7 días seguidos</div></div></div><div class="logro-item logro-locked"><svg viewBox="0 0 24 24" fill="none" stroke="#00C9A7" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/></svg><div><div class="logro-name">100 palabras</div><div class="logro-desc">Aprende 100 palabras en quechua</div></div></div></div>
+        <div class="logro-list"><div class="logro-item"><svg viewBox="0 0 24 24" fill="#FFD166"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><div><div class="logro-name">Primera lección</div><div class="logro-desc">Completaste tu primera lección</div></div></div><div class="logro-item {{ $racha >= 7 ? '' : 'logro-locked' }}"><svg viewBox="0 0 24 24" fill="none" stroke="#F5A623" stroke-width="2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg><div><div class="logro-name">Racha de 7 días</div><div class="logro-desc">Juega 7 días seguidos</div></div></div><div class="logro-item {{ $puntuacion >= 100 ? '' : 'logro-locked' }}"><svg viewBox="0 0 24 24" fill="none" stroke="#00C9A7" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/></svg><div><div class="logro-name">100 Puntos</div><div class="logro-desc">Alcanza 100 puntos en quechua</div></div></div></div>
         <button class="sh-btn" onclick="closeModal('logrosModal')">Cerrar</button>
     </div>
 </div>
@@ -1046,16 +1409,54 @@
 <!-- ========== MODAL PERFIL ========== -->
 <div class="overlay" id="profileModal" onclick="closeModal('profileModal')">
     <div class="sheet" onclick="event.stopPropagation()">
-        <div class="profile-ava"><svg viewBox="0 0 24 24" fill="none" stroke="#F0DCC0" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg></div>
+        <div class="profile-ava">
+            @if(isset($avatar) && (str_starts_with($avatar, '/uploads/') || str_starts_with($avatar, 'http')))
+                <img src="{{ asset($avatar) }}" alt="Avatar" style="width: 100%; height: 100%; border-radius: 50%; object-fit: cover;">
+            @elseif(isset($avatar) && $avatar === 'llama')
+                <span style="font-size: 38px;">🦙</span>
+            @elseif(isset($avatar) && $avatar === 'condor')
+                <span style="font-size: 38px;">🦅</span>
+            @elseif(isset($avatar) && $avatar === 'inca')
+                <span style="font-size: 38px;">👑</span>
+            @elseif(isset($avatar) && $avatar === 'coya')
+                <span style="font-size: 38px;">👸</span>
+            @elseif(isset($avatar) && $avatar === 'inti')
+                <span style="font-size: 38px;">☀️</span>
+            @elseif(isset($avatar) && $avatar === 'chakana')
+                <span style="font-size: 38px;">🏔️</span>
+            @elseif(isset($avatar) && $avatar === 'puma')
+                <span style="font-size: 38px;">🏹</span>
+            @elseif(isset($avatar) && $avatar === 'diablada')
+                <span style="font-size: 38px;">🎭</span>
+            @else
+                <svg viewBox="0 0 24 24" fill="none" stroke="#F0DCC0" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+            @endif
+        </div>
         <div class="profile-name">{{ $nombreUsuario }}</div>
         <div class="profile-stats"><div class="ps-item"><span class="ps-val">{{ $puntuacion }}</span><span class="ps-lbl">Puntos</span></div><div class="ps-item"><span class="ps-val">{{ $racha }}</span><span class="ps-lbl">Racha</span></div><div class="ps-item"><span class="ps-val">{{ $vidas }}</span><span class="ps-lbl">Vidas</span></div></div>
         <hr class="sh-divider">
-        <form method="POST" action="{{ route('logout') }}">@csrf<button type="submit" class="sh-btn">Cerrar sesión</button></form>
+        <button type="button" class="sh-btn" onclick="toggleTheme()">🌓 Alternar Modo Claro / Oscuro</button>
+        <button type="button" class="sh-btn" style="background: linear-gradient(135deg, var(--pri), var(--pri-dk)); color: #fff; font-weight: 700;" onclick="window.location.href='{{ route('profile.edit') }}'">🌟 Ver Perfil Completo y Avatar</button>
+        <form method="POST" action="{{ route('logout') }}">@csrf<button type="submit" class="sh-btn" style="color: #ff7676;">Cerrar sesión</button></form>
         <button class="sh-btn" onclick="closeModal('profileModal')">Cerrar</button>
     </div>
 </div>
 
 <script>
+    function hideSplash() {
+        const sp = document.getElementById('splash');
+        const main = document.getElementById('app');
+        sp.classList.add('splash-exit');
+        setTimeout(() => {
+            sp.style.display = 'none';
+            main.classList.add('visible');
+        }, 550);
+    }
+    
+    window.addEventListener('load', () => {
+        setTimeout(hideSplash, 1600);
+    });
+
     // Partículas splash
     for (let i = 0; i < 40; i++) {
         let p = document.createElement('div');
@@ -1063,37 +1464,45 @@
         p.style.cssText = `left:${Math.random()*100}%;top:${72+Math.random()*28}%;width:${2+Math.random()*3.5}px;height:${2+Math.random()*3.5}px;background:${Math.random()>.5?'#F5A623':'#E8450A'};animation-duration:${3+Math.random()*6}s;animation-delay:${Math.random()*4}s;box-shadow:0 0 ${4+Math.random()*3}px ${Math.random()>.5?'#F5A623':'#E8450A'};`;
         document.getElementById('spCont').appendChild(p);
     }
-    let pct = 0;
-    let interval = setInterval(() => { pct = Math.min(pct + Math.floor(Math.random()*8)+2, 100); document.getElementById('lPct').innerText = pct+'%'; if(pct>=100) clearInterval(interval); }, 70);
-    setTimeout(() => {
-        document.getElementById('splash').classList.add('splash-exit');
-        setTimeout(() => { document.getElementById('splash').style.display = 'none'; document.getElementById('app').classList.add('visible'); spawnLobbyParticlesLoop(); }, 650);
-    }, 3800);
-    function spawnLobbyParticlesLoop() { for(let i=0;i<35;i++) setTimeout(spawnLP, i*90); setInterval(spawnLP, 270); }
+
     function spawnLP() { let p = document.createElement('div'); p.className = 'lp'; let s = 2+Math.random()*4; p.style.cssText = `left:${Math.random()*100}%;bottom:${-4+Math.random()*8}%;width:${s}px;height:${s}px;background:${['#F5A623','#E8450A','#FFD166','#FF6B35','#00C9A7'][Math.floor(Math.random()*5)]};animation-duration:${5+Math.random()*8}s;`; document.getElementById('lp').appendChild(p); setTimeout(()=>p.remove(), (5+Math.random()*8)*1000); }
-    let currentCat = null;
-    function openSubmenu(id, name, icon) {
-        currentCat = id;
-        document.getElementById('smCatName').innerText = name;
-        document.getElementById('submenu').classList.add('open');
-        document.body.style.overflow = 'hidden';
-        let cards = document.querySelectorAll('#smGrid .mode-card');
-        cards.forEach(card => { card.href = `/juego/${id}?modo=${card.innerText.includes('Múltiple')?'multiple':card.innerText.includes('Flash')?'flashcard':card.innerText.includes('Relacionar')?'relacionar':'comodice'}`; });
-    }
-    function closeSubmenu() { document.getElementById('submenu').classList.remove('open'); document.body.style.overflow = ''; }
+    // Funciones de modal eliminadas
     function showLogros() { document.getElementById('logrosModal').classList.add('show'); }
     function showProfile() { document.getElementById('profileModal').classList.add('show'); }
     function closeModal(id) { document.getElementById(id).classList.remove('show'); }
     window.addEventListener('click', (e) => { if(e.target.classList.contains('overlay')) closeModal(e.target.id); });
-    // Modo oscuro extra
-    let dark = true;
+    // Modo claro / oscuro persistente
+    function updateThemeUI(theme) {
+        const btn = document.getElementById('themeToggleBtn');
+        if (btn) {
+            const icon = btn.querySelector('.theme-icon');
+            const lbl = btn.querySelector('.theme-lbl');
+            if (theme === 'light') {
+                if (icon) icon.textContent = '🌙';
+                if (lbl) lbl.textContent = 'Oscuro';
+                btn.title = 'Cambiar a Modo Oscuro';
+            } else {
+                if (icon) icon.textContent = '☀️';
+                if (lbl) lbl.textContent = 'Claro';
+                btn.title = 'Cambiar a Modo Claro';
+            }
+        }
+    }
+
     function toggleTheme() {
-        dark = !dark;
-        let r = document.documentElement.style;
-        if(dark){ r.setProperty('--bg','#0A0503'); r.setProperty('--card','#160A04'); r.setProperty('--card2','#1E0D06'); r.setProperty('--text','#F0DCC0'); r.setProperty('--muted','#7A5030'); r.setProperty('--border','rgba(232,100,10,0.13)'); }
-        else{ r.setProperty('--bg','#EAD8BE'); r.setProperty('--card','#F5E6CF'); r.setProperty('--card2','#EDD8B5'); r.setProperty('--text','#2C1608'); r.setProperty('--muted','#6B4226'); r.setProperty('--border','rgba(93,40,10,0.18)'); }
+        const current = document.documentElement.getAttribute('data-theme') || 'dark';
+        const next = current === 'dark' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', next);
+        localStorage.setItem('boliquechua_theme', next);
+        updateThemeUI(next);
         closeModal('profileModal');
     }
+
+    // Inicializar UI de tema
+    document.addEventListener('DOMContentLoaded', () => {
+        const theme = localStorage.getItem('boliquechua_theme') || 'dark';
+        updateThemeUI(theme);
+    });
 </script>
 </body>
 </html>

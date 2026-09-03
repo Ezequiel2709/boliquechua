@@ -3,7 +3,14 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
-    <title>{{ $categoria->nombre }} - BOLIQUECHUA</title>
+    <meta name="csrf-token" content="{{ csrf_token() }}">
+    <title>{{ $circulo->nombre ?? 'Lección' }} - BOLIQUECHUA</title>
+    <script>
+        (function() {
+            var theme = localStorage.getItem('boliquechua_theme') || 'dark';
+            document.documentElement.setAttribute('data-theme', theme);
+        })();
+    </script>
     <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
     <style>
         :root {
@@ -425,10 +432,209 @@
             color: white;
             cursor: pointer;
         }
+        /* ====== THEME TOGGLE BUTTON ====== */
+        .theme-toggle-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            background: var(--card);
+            border: 1px solid var(--border);
+            color: var(--text);
+            padding: 8px 14px;
+            border-radius: 40px;
+            cursor: pointer;
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 0.9em;
+            font-weight: 700;
+            letter-spacing: 1px;
+            transition: all 0.2s;
+            user-select: none;
+        }
+        .theme-toggle-btn:hover {
+            background: var(--pri);
+            color: white;
+            border-color: var(--pri);
+            transform: translateY(-1px);
+        }
+        .theme-icon {
+            font-size: 1.1em;
+            display: inline-block;
+            transition: transform 0.3s;
+        }
+        .theme-toggle-btn:hover .theme-icon {
+            transform: rotate(20deg) scale(1.1);
+        }
+        .theme-lbl {
+            font-size: 0.85em;
+            font-weight: 800;
+            text-transform: uppercase;
+        }
+
+        /* ====== MODO CLARO (LIGHT THEME) ====== */
+        html[data-theme="light"] {
+            --bg: #fbf8f3;
+            --bg-dk: #f3ece0;
+            --card: #ffffff;
+            --card-dk: #f8f3eb;
+            --text: #23150c;
+            --muted: #6b5344;
+            --border: rgba(214, 60, 10, 0.18);
+            --glow: rgba(214, 60, 10, 0.25);
+        }
+
+        html[data-theme="light"] body {
+            background: var(--bg);
+            color: var(--text);
+        }
+
+        html[data-theme="light"] .header {
+            background: rgba(251, 248, 243, 0.95);
+            border-bottom: 1px solid rgba(214, 60, 10, 0.16);
+        }
+
+        html[data-theme="light"] .back-btn,
+        html[data-theme="light"] .stats-mini,
+        html[data-theme="light"] .theme-toggle-btn {
+            background: #ffffff;
+            border-color: rgba(214, 60, 10, 0.16);
+            color: #23150c;
+            box-shadow: 0 4px 12px rgba(90, 40, 10, 0.05);
+        }
+        html[data-theme="light"] .theme-toggle-btn:hover,
+        html[data-theme="light"] .back-btn:hover {
+            background: var(--pri);
+            color: #ffffff;
+        }
+
+        html[data-theme="light"] .category-name {
+            color: #23150c;
+        }
+
+        html[data-theme="light"] .mode-selector {
+            background: rgba(240, 231, 219, 0.55);
+        }
+
+        html[data-theme="light"] .mode-btn {
+            background: #ffffff;
+            border-color: rgba(214, 60, 10, 0.16);
+            color: #6b5344;
+        }
+
+        html[data-theme="light"] .mode-btn.active {
+            background: var(--pri);
+            color: #ffffff;
+            border-color: var(--pri);
+        }
+
+        html[data-theme="light"] .game-card {
+            background: #ffffff;
+            border-color: rgba(214, 60, 10, 0.16);
+            box-shadow: 0 16px 45px rgba(90, 40, 10, 0.09);
+        }
+
+        html[data-theme="light"] .audio-banner {
+            background: linear-gradient(180deg, rgba(214, 60, 10, 0.08), rgba(245, 166, 35, 0.05));
+            border-color: rgba(214, 60, 10, 0.16);
+        }
+        html[data-theme="light"] .ab-title {
+            color: #c98500;
+        }
+        html[data-theme="light"] .audio-btn {
+            background: #ffffff;
+            border-color: rgba(214, 60, 10, 0.2);
+            color: #23150c;
+        }
+        html[data-theme="light"] .audio-pill {
+            background: rgba(240, 231, 219, 0.6);
+            border-color: rgba(214, 60, 10, 0.16);
+            color: #6b5344;
+        }
+
+        html[data-theme="light"] .question-word {
+            background: #f7f1e6;
+            color: #c98500;
+        }
+        html[data-theme="light"] .question-word .q-word {
+            color: #d63c0a;
+            text-shadow: none;
+        }
+
+        html[data-theme="light"] .option-btn {
+            background: #f7f1e6;
+            border-color: rgba(214, 60, 10, 0.16);
+            color: #23150c;
+        }
+        html[data-theme="light"] .option-btn:hover {
+            background: #eedfcb;
+            border-color: var(--pri);
+        }
+
+        html[data-theme="light"] .flashcard {
+            background: linear-gradient(135deg, #fff3eb, #fbf0e6);
+            border: 1px solid rgba(214, 60, 10, 0.22);
+            box-shadow: 0 10px 30px rgba(90, 40, 10, 0.08);
+        }
+        html[data-theme="light"] .flashcard-question {
+            color: #23150c;
+        }
+        html[data-theme="light"] .flashcard-answer {
+            color: #c98500;
+        }
+        html[data-theme="light"] .flashcard-input {
+            background: #ffffff;
+            border-color: rgba(214, 60, 10, 0.25);
+            color: #23150c;
+        }
+
+        html[data-theme="light"] .match-col {
+            background: #f7f1e6;
+        }
+        html[data-theme="light"] .match-item {
+            background: #ffffff;
+            border-color: rgba(214, 60, 10, 0.16);
+        }
+        html[data-theme="light"] .match-item .mi-text {
+            color: #23150c;
+        }
+        html[data-theme="light"] .match-item .mi-audio {
+            background: #f7f1e6;
+            border-color: rgba(214, 60, 10, 0.18);
+            color: #6b5344;
+        }
+
+        html[data-theme="light"] .escribir-input {
+            background: #ffffff;
+            border-color: rgba(214, 60, 10, 0.25);
+            color: #23150c;
+        }
+
+        html[data-theme="light"] .bottom-nav {
+            background: rgba(251, 248, 243, 0.95);
+            border-top: 1px solid rgba(214, 60, 10, 0.16);
+        }
+        html[data-theme="light"] .bottom-nav button {
+            color: #6b5344;
+        }
+
+        html[data-theme="light"] .modal-sheet {
+            background: #ffffff;
+            border: 1px solid rgba(214, 60, 10, 0.2);
+            box-shadow: 0 20px 60px rgba(90, 40, 10, 0.2);
+            color: #23150c;
+        }
+        html[data-theme="light"] .modal-sheet h2 {
+            color: #23150c;
+        }
+        html[data-theme="light"] .modal-sheet p {
+            color: #6b5344;
+        }
+
         @media (max-width: 600px) {
             .game-card { padding: 20px; }
             .question-word { font-size: 1.8em; padding: 15px; }
             .audio-banner { border-radius: 18px; }
+            .theme-lbl { display: none; }
         }
     </style>
 </head>
@@ -438,23 +644,24 @@
 
 <div class="app-wrapper">
     <div class="header">
-        <a href="{{ url('/categorias') }}" class="back-btn">← Volver</a>
+        <div style="display: flex; align-items: center; gap: 8px;">
+            <a href="{{ url('/categorias') }}" class="back-btn">← Volver</a>
+            <button class="theme-toggle-btn" id="gameThemeToggleBtn" onclick="toggleTheme()" title="Cambiar modo claro / oscuro">
+                <span class="theme-icon">☀️</span>
+                <span class="theme-lbl">Modo</span>
+            </button>
+        </div>
         <div class="category-info">
-            <div class="category-icon">{{ $categoria->icono }}</div>
-            <div class="category-name">{{ $categoria->nombre }}</div>
+            <div class="category-icon">{{ $circulo->icono ?? '📚' }}</div>
+            <div class="category-name">{{ $circulo->nombre ?? 'Lección' }} - Nivel {{ $subNivelToPlay->orden ?? 1 }}</div>
         </div>
         <div class="stats-mini">
-            <div class="stat-mini">❤️ <span id="vidasDisplay">5</span></div>
+            <div class="stat-mini">❤️ <span id="vidasDisplay">{{ $vidas }}</span></div>
             <div class="stat-mini">⭐ <span id="puntosDisplay">0</span></div>
         </div>
     </div>
 
-    <div class="mode-selector">
-        <button class="mode-btn active" data-mode="multiple">📖 Opción múltiple</button>
-        <button class="mode-btn" data-mode="flashcards">🃏 Flashcards</button>
-        <button class="mode-btn" data-mode="match">🔗 Relacionar</button>
-        <button class="mode-btn" data-mode="escribir">✍️ ¿Cómo se dice?</button>
-    </div>
+    <!-- Selector de modo removido para mezcla dinámica -->
 
     <div class="progress-section">
         <div class="progress-label"><span>Progreso</span><span id="progresoText">0/0</span></div>
@@ -467,7 +674,7 @@
 
     <div class="bottom-nav">
         <button onclick="location.reload()">🔄 Reiniciar</button>
-        <button onclick="window.location.href='{{ url('/categorias') }}'">🏠 Inicio</button>
+        <button onclick="window.location.href='{{ route('categorias') }}'">🏠 Inicio</button>
     </div>
 </div>
 
@@ -476,7 +683,7 @@
         <h2>🏁 Juego completado</h2>
         <p id="modalMessage"></p>
         <button onclick="cerrarModalYReiniciar()">🔄 Jugar de nuevo</button>
-        <button onclick="window.location.href='{{ url('/categorias') }}'">🏠 Ir a inicio</button>
+        <button onclick="window.location.href='{{ route('categorias') }}'">🏠 Ir a inicio</button>
     </div>
 </div>
 
@@ -485,11 +692,19 @@
     const palabras = @json($palabras);
     let currentIndex = 0;
     let puntos = 0;
-    let vidas = 5;
-    let currentMode = 'multiple';
+    let vidas = {{ $vidas }};
+    const vidasIniciales = {{ $vidas }};
     let waitingResponse = false;
+    let progresoGuardado = false;
+
+    const validModes = ['multiple', 'match', 'escribir'];
+    let currentMode = 'multiple';
+
+    // Variables para modo Relacionar (Match)
+    const MATCH_BATCH_SIZE = 5;
+    let matchBatches = [];
+    let matchBatchIndex = 0;
     let matchSelected = null;
-    let matchPairs = [];
     let matchMatched = 0;
 
     // ===================== AUDIO (Web Speech API) =====================
@@ -663,17 +878,55 @@
         document.getElementById('progresoText').innerText = `${currentIndex}/${palabras.length}`;
     }
 
+    function guardarProgresoEnServidor() {
+        if (progresoGuardado) return;
+        progresoGuardado = true;
+        const token = document.querySelector('meta[name="csrf-token"]')?.getAttribute('content');
+        
+        fetch('{{ route("guardar.progreso") }}', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'X-CSRF-TOKEN': token,
+                'Accept': 'application/json'
+            },
+            body: JSON.stringify({
+                puntos: puntos,
+                vidas: vidas,
+                sub_nivel_id: {{ $sub_nivel_id }}
+            })
+        })
+        .then(res => res.json())
+        .then(data => {
+            if (data.success) {
+                const saveNotice = document.getElementById('saveNotice');
+                if (saveNotice) {
+                    saveNotice.innerHTML = `✅ ¡Puntaje guardado! (Puntos totales: ${data.puntuacion_total} | Racha: ${data.racha_dias} días)`;
+                }
+            }
+        })
+        .catch(err => console.error('Error guardando progreso:', err));
+    }
+
     function gameOver() {
-        document.getElementById('modalMessage').innerHTML = `⭐ Puntos: ${puntos}<br>❤️ Vidas restantes: ${vidas}<br>📚 Palabras: ${currentIndex}/${palabras.length}`;
+        document.getElementById('modalMessage').innerHTML = `
+            ⭐ Puntos ganados: <strong>+${puntos}</strong><br>
+            ❤️ Vidas restantes: <strong>${vidas}</strong><br>
+            📚 Palabras completadas: <strong>${currentIndex}/${palabras.length}</strong>
+            <div id="saveNotice" style="margin-top:10px; font-size:0.9em; color:var(--teal);">💾 Guardando progreso...</div>
+        `;
         document.getElementById('resultModal').style.display = 'flex';
+        guardarProgresoEnServidor();
     }
 
     function cerrarModalYReiniciar() {
         document.getElementById('resultModal').style.display = 'none';
         currentIndex = 0;
         puntos = 0;
-        vidas = 5;
+        progresoGuardado = false;
+        if (vidas <= 0) vidas = 5;
         waitingResponse = false;
+        matchBatches = [];
         actualizarUI();
         cargarJuego();
     }
@@ -689,11 +942,17 @@
 
     // ===================== MODO MÚLTIPLE =====================
     function cargarMultiple() {
+        if (!palabras || palabras.length === 0) {
+            document.getElementById('gameContent').innerHTML = '<div class="feedback">No hay palabras disponibles en esta categoría.</div>';
+            return;
+        }
         const palabra = palabras[currentIndex];
         let opciones = [palabra.palabra_espanol];
         let otras = palabras.filter((_, i) => i !== currentIndex);
         otras.sort(() => Math.random() - 0.5);
-        for (let i = 0; i < Math.min(3, otras.length); i++) opciones.push(otras[i].palabra_espanol);
+        for (let i = 0; i < Math.min(3, otras.length); i++) {
+            opciones.push(otras[i].palabra_espanol);
+        }
         opciones.sort(() => Math.random() - 0.5);
 
         const intro = roundIntroForMode('multiple');
@@ -701,7 +960,7 @@
             ${audioBannerHtml(intro.label)}
             <div class="question-word">❓ ¿Qué significa "${renderQuechuaSpeakable(palabra.palabra_quechua)}"?</div>
             <div class="options-grid" id="opcionesGrid">
-                ${opciones.map(op => `<div class="option-btn" onclick="checkMultiple('${op.replace(/'/g, "\\'")}', this)">${op}</div>`).join('')}
+                ${opciones.map(op => `<div class="option-btn" onclick="checkMultiple('${op.replace(/'/g, "\\'")}', this)">${escapeHtml(op)}</div>`).join('')}
             </div>
             <div id="feedbackMultiple"></div>
             <div id="nextBtn"></div>
@@ -724,10 +983,10 @@
         } else {
             vidas--;
             actualizarUI();
-            feedbackDiv.innerHTML = `<div class="feedback feedback-incorrect">❌ Incorrecto. Era: ${palabra.palabra_espanol}</div>`;
+            feedbackDiv.innerHTML = `<div class="feedback feedback-incorrect">❌ Incorrecto. Era: ${escapeHtml(palabra.palabra_espanol)}</div>`;
             el.classList.add('incorrect');
             document.querySelectorAll('.option-btn').forEach(btn => {
-                if (btn.innerText === palabra.palabra_espanol) btn.classList.add('correct');
+                if (btn.innerText.trim() === palabra.palabra_espanol) btn.classList.add('correct');
             });
             waitingResponse = true;
             if (vidas <= 0) gameOver();
@@ -739,6 +998,10 @@
 
     // ===================== MODO FLASHCARDS =====================
     function cargarFlashcards() {
+        if (!palabras || palabras.length === 0) {
+            document.getElementById('gameContent').innerHTML = '<div class="feedback">No hay palabras disponibles.</div>';
+            return;
+        }
         const palabra = palabras[currentIndex];
         const intro = roundIntroForMode('flashcards');
         let html = `
@@ -749,8 +1012,8 @@
                     <button class="audio-btn small" ${AUDIO.supported ? '' : 'disabled'} onclick="speakQuechua('${palabra.palabra_quechua.replace(/'/g, "\\'")}')">🔊 Escuchar</button>
                     <button class="audio-btn small" ${AUDIO.supported ? '' : 'disabled'} onclick="repeatLastAudio()">⟲ Repetir</button>
                 </div>
-                <div class="flashcard-answer" id="flashAnswer">${palabra.palabra_espanol}</div>
-                <input type="text" id="flashInput" class="flashcard-input" placeholder="Escribe la traducción..." autocomplete="off">
+                <div class="flashcard-answer" id="flashAnswer">${escapeHtml(palabra.palabra_espanol)}</div>
+                <input type="text" id="flashInput" class="flashcard-input" placeholder="Escribe la traducción en español..." autocomplete="off">
                 <button class="check-btn" id="checkFlashBtn">Verificar</button>
                 <div id="feedbackFlash"></div>
                 <div id="nextFlashBtn"></div>
@@ -758,6 +1021,9 @@
         `;
         document.getElementById('gameContent').innerHTML = html;
         document.getElementById('checkFlashBtn').onclick = () => verificarFlashcard();
+        document.getElementById('flashInput').addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') verificarFlashcard();
+        });
         speakRoundIntro('flashcards');
         speakQuechua(palabra.palabra_quechua);
     }
@@ -770,13 +1036,13 @@
         const feedback = document.getElementById('feedbackFlash');
         if (input === correcta) {
             puntos += palabra.puntos;
-            feedback.innerHTML = '<div class="feedback feedback-correct">✅ Correcto</div>';
+            feedback.innerHTML = '<div class="feedback feedback-correct">✅ ¡Correcto!</div>';
             waitingResponse = true;
             document.getElementById('nextFlashBtn').innerHTML = '<button class="next-btn" onclick="siguientePalabra()">Siguiente →</button>';
         } else {
             vidas--;
             actualizarUI();
-            feedback.innerHTML = `<div class="feedback feedback-incorrect">❌ Incorrecto. Era: ${palabra.palabra_espanol}</div>`;
+            feedback.innerHTML = `<div class="feedback feedback-incorrect">❌ Incorrecto. Era: ${escapeHtml(palabra.palabra_espanol)}</div>`;
             waitingResponse = true;
             if (vidas <= 0) gameOver();
             else document.getElementById('nextFlashBtn').innerHTML = '<button class="next-btn" onclick="siguientePalabra()">Siguiente →</button>';
@@ -785,17 +1051,39 @@
         document.getElementById('flashInput').disabled = true;
     }
 
-    // ===================== MODO RELACIONAR =====================
+    // ===================== MODO RELACIONAR (Paginado en tandas) =====================
+    function initMatchBatches() {
+        let shuffled = [...palabras].sort(() => Math.random() - 0.5);
+        matchBatches = [];
+        for (let i = 0; i < shuffled.length; i += MATCH_BATCH_SIZE) {
+            matchBatches.push(shuffled.slice(i, i + MATCH_BATCH_SIZE));
+        }
+        matchBatchIndex = 0;
+    }
+
     function cargarMatch() {
-        let quechuas = [...palabras];
-        let espanoles = [...palabras];
-        quechuas.sort(() => Math.random() - 0.5);
-        espanoles.sort(() => Math.random() - 0.5);
-        matchPairs = palabras.map(p => ({ id: p.id, que: p.palabra_quechua, es: p.palabra_espanol, matched: false }));
+        if (!palabras || palabras.length === 0) {
+            document.getElementById('gameContent').innerHTML = '<div class="feedback">No hay palabras disponibles.</div>';
+            return;
+        }
+        if (matchBatches.length === 0) {
+            initMatchBatches();
+        }
+        const currentBatch = matchBatches[matchBatchIndex] || [];
+        if (currentBatch.length === 0) {
+            gameOver();
+            return;
+        }
+
+        let quechuas = [...currentBatch].sort(() => Math.random() - 0.5);
+        let espanoles = [...currentBatch].sort(() => Math.random() - 0.5);
         matchMatched = 0;
 
         let html = `
             ${audioBannerHtml(roundIntroForMode('match').label)}
+            <div style="text-align:center;font-size:0.85em;color:var(--muted);margin-bottom:8px;">
+                Ronda ${matchBatchIndex + 1} de ${matchBatches.length} (${currentBatch.length} parejas)
+            </div>
             <div class="match-container">
                 <div class="match-col"><h4>🇵🇪 Quechua</h4><div id="colQuechua"></div></div>
                 <div class="match-col"><h4>🇪🇸 Español</h4><div id="colEspanol"></div></div>
@@ -813,7 +1101,7 @@
             div.dataset.id = p.id;
             div.dataset.type = 'que';
             div.querySelector('.mi-audio').onclick = (e) => { e.stopPropagation(); speakQuechua(p.palabra_quechua); };
-            div.onclick = () => selectMatchItem(div);
+            div.onclick = () => selectMatchItem(div, currentBatch.length);
             colQ.appendChild(div);
         });
         espanoles.forEach(p => {
@@ -822,14 +1110,14 @@
             div.innerHTML = `<span class="mi-text">${escapeHtml(p.palabra_espanol)}</span>`;
             div.dataset.id = p.id;
             div.dataset.type = 'es';
-            div.onclick = () => selectMatchItem(div);
+            div.onclick = () => selectMatchItem(div, currentBatch.length);
             colE.appendChild(div);
         });
         matchSelected = null;
         speakRoundIntro('match');
     }
 
-    function selectMatchItem(el) {
+    function selectMatchItem(el, batchSize) {
         if (el.classList.contains('matched')) return;
         if (matchSelected === null) {
             document.querySelectorAll('.match-item').forEach(i => i.classList.remove('selected'));
@@ -850,10 +1138,16 @@
                 esItem.classList.remove('selected');
                 puntos += 20;
                 matchMatched++;
+                currentIndex++;
                 actualizarUI();
                 document.getElementById('matchFeedback').innerHTML = '<div class="feedback feedback-correct">✅ Pareja correcta</div>';
-                if (matchMatched === palabras.length) {
-                    document.getElementById('nextMatchBtn').innerHTML = '<button class="next-btn" onclick="gameOver()">Ver resultados →</button>';
+                if (matchMatched === batchSize) {
+                    matchBatchIndex++;
+                    if (matchBatchIndex < matchBatches.length) {
+                        document.getElementById('nextMatchBtn').innerHTML = '<button class="next-btn" onclick="cargarMatch()">Siguiente ronda →</button>';
+                    } else {
+                        document.getElementById('nextMatchBtn').innerHTML = '<button class="next-btn" onclick="gameOver()">Ver resultados →</button>';
+                    }
                 }
             } else {
                 vidas--;
@@ -868,6 +1162,10 @@
 
     // ===================== MODO ESCRIBIR =====================
     function cargarEscribir() {
+        if (!palabras || palabras.length === 0) {
+            document.getElementById('gameContent').innerHTML = '<div class="feedback">No hay palabras disponibles.</div>';
+            return;
+        }
         const palabra = palabras[currentIndex];
         const intro = roundIntroForMode('escribir');
         let html = `
@@ -884,6 +1182,9 @@
         `;
         document.getElementById('gameContent').innerHTML = html;
         document.getElementById('checkEscribirBtn').onclick = () => verificarEscribir();
+        document.getElementById('escribirInput').addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') verificarEscribir();
+        });
         speakRoundIntro('escribir');
     }
 
@@ -895,7 +1196,7 @@
         const feedback = document.getElementById('feedbackEscribir');
         if (input === correcta) {
             puntos += palabra.puntos;
-            feedback.innerHTML = `<div class="feedback feedback-correct">✅ Correcto</div>
+            feedback.innerHTML = `<div class="feedback feedback-correct">✅ ¡Correcto!</div>
                 <div class="audio-pill">
                     <button class="audio-btn small" ${AUDIO.supported ? '' : 'disabled'} onclick="speakQuechua('${palabra.palabra_quechua.replace(/'/g, "\\'")}')">🔊 Escuchar respuesta</button>
                     <button class="audio-btn small" ${AUDIO.supported ? '' : 'disabled'} onclick="repeatLastAudio()">⟲ Repetir</button>
@@ -928,6 +1229,10 @@
             return;
         }
         if (!AUDIO.supported) showAudioUnsupportedOnce();
+
+        // Mezclar modos de juego
+        currentMode = validModes[Math.floor(Math.random() * validModes.length)];
+
         if (currentMode === 'multiple') cargarMultiple();
         else if (currentMode === 'flashcards') cargarFlashcards();
         else if (currentMode === 'match') cargarMatch();
@@ -935,19 +1240,7 @@
         actualizarUI();
     }
 
-    document.querySelectorAll('.mode-btn').forEach(btn => {
-        btn.addEventListener('click', () => {
-            document.querySelectorAll('.mode-btn').forEach(b => b.classList.remove('active'));
-            btn.classList.add('active');
-            currentMode = btn.dataset.mode;
-            currentIndex = 0;
-            puntos = 0;
-            vidas = 5;
-            waitingResponse = false;
-            actualizarUI();
-            cargarJuego();
-        });
-    });
+    // Eliminar listeners estáticos de mode-btn
 
     // Partículas
     for (let i = 0; i < 40; i++) {
@@ -960,6 +1253,36 @@
         document.getElementById('particles').appendChild(p);
     }
 
+    // Modo claro / oscuro persistente
+    function updateThemeUI(theme) {
+        const btn = document.getElementById('gameThemeToggleBtn');
+        if (btn) {
+            const icon = btn.querySelector('.theme-icon');
+            const lbl = btn.querySelector('.theme-lbl');
+            if (theme === 'light') {
+                if (icon) icon.textContent = '🌙';
+                if (lbl) lbl.textContent = 'Oscuro';
+                btn.title = 'Cambiar a Modo Oscuro';
+            } else {
+                if (icon) icon.textContent = '☀️';
+                if (lbl) lbl.textContent = 'Claro';
+                btn.title = 'Cambiar a Modo Claro';
+            }
+        }
+    }
+
+    function toggleTheme() {
+        const current = document.documentElement.getAttribute('data-theme') || 'dark';
+        const next = current === 'dark' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', next);
+        localStorage.setItem('boliquechua_theme', next);
+        updateThemeUI(next);
+    }
+
+    const currentTheme = localStorage.getItem('boliquechua_theme') || 'dark';
+    updateThemeUI(currentTheme);
+
+    actualizarUI();
     cargarJuego();
 </script>
 </body>

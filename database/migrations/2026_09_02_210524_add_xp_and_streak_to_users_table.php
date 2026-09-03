@@ -6,19 +6,24 @@ use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
 {
+    /**
+     * Run the migrations.
+     */
     public function up(): void
     {
         Schema::table('users', function (Blueprint $table) {
-            $table->integer('racha_dias')->default(0);
-            $table->integer('puntuacion_total')->default(0);
-            $table->integer('vidas')->default(5);
+            $table->integer('experiencia')->default(0)->after('puntuacion_total');
+            $table->timestamp('ultimo_juego_at')->nullable()->after('experiencia');
         });
     }
 
+    /**
+     * Reverse the migrations.
+     */
     public function down(): void
     {
         Schema::table('users', function (Blueprint $table) {
-            $table->dropColumn(['racha_dias', 'puntuacion_total', 'vidas']);
+            $table->dropColumn(['experiencia', 'ultimo_juego_at']);
         });
     }
 };

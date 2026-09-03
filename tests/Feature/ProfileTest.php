@@ -96,4 +96,51 @@ class ProfileTest extends TestCase
 
         $this->assertNotNull($user->fresh());
     }
+
+    public function test_user_can_update_avatar_preset(): void
+    {
+        $user = User::factory()->create();
+
+        $response = $this
+            ->actingAs($user)
+            ->patch('/profile', [
+                'name' => $user->name,
+                'email' => $user->email,
+                'avatar_preset' => 'llama',
+            ]);
+
+        $response
+            ->assertSessionHasNoErrors()
+            ->assertRedirect('/profile');
+
+        $this->assertSame('llama', $user->refresh()->avatar);
+    }
+
+    public function test_user_can_upload_avatar_image(): void
+    {
+        $user = User::factory()->create();
+        $file = \Illuminate\Http\UploadedFile::fake()->create('test_avatar.png', 50, 'image/png');
+
+        $response = $this
+            ->actingAs($user)
+            ->patch('/profile', [
+                'name' => $user->name,
+                'email' => $user->email,
+                'avatar_file' => $file,
+            ]);
+
+        $response
+            ->assertSessionHasNoErrors()
+            ->assertRedirect('/profile');
+
+        $user->refresh();
+        $this->assertNotNull($user->avatar);
+        $this->assertStringStartsWith('/uploads/avatars/avatar_' . $user->id, $user->avatar);
+
+        // Clean up test file
+        $filePath = public_path(ltrim($user->avatar, '/'));
+        if (\Illuminate\Support\Facades\File::exists($filePath)) {
+            \Illuminate\Support\Facades\File::delete($filePath);
+        }
+    }
 }
